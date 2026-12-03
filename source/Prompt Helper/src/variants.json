@@ -1,0 +1,168 @@
+{
+  "_about": "One PowerPoint template for each variant, and the slide story the prompt names. Read by tools/make_variants.py (builds template/variants/*.pptx) and by tools/build.py (puts the stories into the app). A part is [layout, what the slide is about]. A Section part is [\"Section\", its title, what its one line says]. A Compare Options part may end with \"no choice\": a table of equal columns with no RECOMMENDED mark. After \"no choice\" may stand the names of its columns. A Statement part may end with what its supporting line holds (used where one number carries the point). A Three Points part may end with [what a column's bold words are, what its line says]. A Steps part may end with the name of its middle column (\"Data or source\"); when left out, the columns are Owner, Date and What happens. Scorecard, Cost and Return and Chart take nothing more. Change a part here, then run make_variants.py, build.py and test.py. The length \"One page\" is one slide and no cover: its part is [\"One Page\", what the headline says, [three blocks as [label, what the block holds]], [the label of the table, its kind (score, cost, choice or compare) and, for compare, the names of its columns], [the label of the blue band, what the band holds]].",
+  "times": {"One page": "page", "5 minutes": "5", "15 minutes": "15", "30 minutes": "30", "It is read, not presented": "read"},
+  "deck": {
+    "A recommendation": {
+      "file": "recommendation", "label": "Recommendation",
+      "parts": {
+        "rec":       ["Statement", "the recommendation in one sentence"],
+        "why":       ["Statement", "why the decision matters now, with the one number that shows it", "The plan, last year or the source of that number, in one line"],
+        "problem":   ["Three Points", "the problem today, in three points", ["Problem", "One short line on what it costs us"]],
+        "options":   ["Compare Options", "the options we looked at, with the recommended one marked"],
+        "wins":      ["Three Points", "why this option wins", ["Reason", "One short line that proves it"]],
+        "how":       ["Steps", "how we get there, with owners and dates"],
+        "risks":     ["Three Points", "the risks and how we handle each", ["Risk", "One short line on how we handle it"]],
+        "ask":       ["Next Steps", "the decision we need"],
+        "s1":        ["Section", "Why now", "what makes the decision urgent"],
+        "s2":        ["Section", "The options", "what we compared, and how"],
+        "s3":        ["Section", "The plan", "how we get from the decision to the result"],
+        "page":      ["One Page", "the recommendation and the decision we need, in one sentence", [["Why now", "The problem in two sentences, with the one number that shows it"], ["Why this option", "Three short lines: a reason in bold, then its proof"], ["How we get there", "Three short lines: a step in bold, then its owner and date"]], ["The options", "choice"], ["What we need from you", "The decision we need, with its date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["rec", "why", "options", "ask"],
+      "15 minutes": ["rec", "why", "options", "wins", "how", "ask"],
+      "30 minutes": ["rec", "s1", "why", "problem", "s2", "options", "wins", "s3", "how", "risks", "ask"],
+      "It is read, not presented": ["rec", "why", "options", "wins", "how", "ask"]
+    },
+    "Findings from analysis": {
+      "file": "findings", "label": "Findings",
+      "parts": {
+        "finding":   ["Statement", "the main finding in one sentence"],
+        "method":    ["Steps", "how we did the analysis", "Data or source"],
+        "evidence":  ["Scorecard", "the numbers behind the finding"],
+        "chart":     ["Chart", "what the chart shows"],
+        "compare":   ["Compare Options", "how the segments, markets or options compare. No RECOMMENDED mark unless we recommend one", "no choice"],
+        "three":     ["Three Points", "the three most important findings", ["Finding", "One short line with its number"]],
+        "meaning":   ["Three Points", "what the finding means for us", ["Meaning", "One short line on why"]],
+        "next":      ["Next Steps", "what we should do about the finding"],
+        "s1":        ["Section", "How we looked", "what we studied, and how"],
+        "s2":        ["Section", "What we found", "the results, with their numbers"],
+        "s3":        ["Section", "What it means", "what the results change for us"],
+        "page":      ["One Page", "the main finding and what it means, in one sentence", [["What we looked at", "The question, the data and the period, in two sentences"], ["What we found", "Three short lines: a finding in bold, then its number"], ["What it means", "Two or three short lines: what changes for us, and why"]], ["The numbers", "score"], ["What we should do", "What we should do about the finding, and who decides"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["finding", "evidence", "compare", "next"],
+      "15 minutes": ["finding", "evidence", "chart", "compare", "meaning", "next"],
+      "30 minutes": ["finding", "s1", "method", "evidence", "s2", "chart", "compare", "three", "s3", "meaning", "next"],
+      "It is read, not presented": ["finding", "evidence", "chart", "compare", "meaning", "next"]
+    },
+    "A market view": {
+      "file": "market", "label": "Market view",
+      "parts": {
+        "change":    ["Statement", "the change in the market that matters most, in one sentence"],
+        "moves":     ["Three Points", "what changed in the market", ["Change", "One short line with its number or date"]],
+        "compare":   ["Compare Options", "how we and the competitors compare", "no choice", ["Doosan Bobcat", "Competitor A", "Competitor B"]],
+        "chart":     ["Chart", "what the chart shows about the market"],
+        "customers": ["Three Points", "what customers and dealers ask for", ["Need", "One short line with its source"]],
+        "meaning":   ["Three Points", "what the changes mean for us", ["Meaning", "One short line on why"]],
+        "watch":     ["Next Steps", "what we should do or watch"],
+        "s1":        ["Section", "The market", "how the market moved, in numbers"],
+        "s2":        ["Section", "The competitors", "who did what, and how we compare"],
+        "s3":        ["Section", "What it means", "what the changes mean for us"],
+        "page":      ["One Page", "the change in the market that matters most, in one sentence", [["What changed", "Three short lines: a change in bold, then its number or date"], ["What it means for us", "Two or three short lines: what changes for us, and why"], ["What we watch", "Two or three short lines: a sign in bold, then who watches it"]], ["How we compare", "compare", ["Doosan Bobcat", "Competitor A", "Competitor B"]], ["What we should do", "What we should do or decide, with its date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["change", "compare", "meaning", "watch"],
+      "15 minutes": ["change", "moves", "compare", "chart", "meaning", "watch"],
+      "30 minutes": ["change", "s1", "moves", "chart", "customers", "s2", "compare", "s3", "meaning", "watch"],
+      "It is read, not presented": ["change", "moves", "compare", "chart", "meaning", "watch"]
+    },
+    "An update": {
+      "file": "update", "label": "Update",
+      "parts": {
+        "where":     ["Statement", "where we stand in one sentence"],
+        "progress":  ["Scorecard", "progress against the plan"],
+        "did":       ["Three Points", "what we did", ["Action", "One short line on the result"]],
+        "budget":    ["Scorecard", "the budget and the time used, against the plan"],
+        "risks":     ["Three Points", "the risks and what we are doing about each", ["Risk", "One short line on what we do about it"]],
+        "next":      ["Steps", "what happens next, with owners and dates"],
+        "need":      ["Next Steps", "what we need from the audience"],
+        "s1":        ["Section", "Progress", "what is done, and what it cost"],
+        "s2":        ["Section", "Risks", "what could stop us, and what we do about it"],
+        "s3":        ["Section", "What comes next", "the next steps and what we need"],
+        "page":      ["One Page", "where we stand and what we need, in one sentence", [["Where we stand", "Progress in two sentences, with its numbers"], ["What we did", "Three short lines: an action in bold, then its result"], ["What happens next", "Three short lines: a step in bold, then its owner and date"]], ["Progress against the plan", "score"], ["What we need from you", "What we need from the audience, with its date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["where", "progress", "next", "need"],
+      "15 minutes": ["where", "progress", "did", "risks", "next", "need"],
+      "30 minutes": ["where", "s1", "progress", "did", "budget", "s2", "risks", "s3", "next", "need"],
+      "It is read, not presented": ["where", "progress", "did", "risks", "next", "need"]
+    },
+    "A business case": {
+      "file": "case", "label": "Business case",
+      "parts": {
+        "ask":       ["Statement", "what we ask for and what it returns, in one sentence", "Why now: the one fact that makes the request urgent"],
+        "why":       ["Statement", "why we must act now, with the one number that shows it", "The plan, last year or the source of that number, in one line"],
+        "problem":   ["Three Points", "the problem or the chance today", ["Problem or chance", "One short line on what it is worth"]],
+        "options":   ["Compare Options", "the options, with doing nothing and the chosen one marked"],
+        "cost":      ["Cost and Return", "what the request costs and what it returns"],
+        "plan":      ["Steps", "how we use the money and people, with owners and dates"],
+        "risks":     ["Three Points", "the risks and how we handle each", ["Risk", "One short line on how we handle it"]],
+        "decide":    ["Next Steps", "the decision we need"],
+        "s1":        ["Section", "Why now", "the problem or the chance, in numbers"],
+        "s2":        ["Section", "The options and the money", "what we compared, what it costs and what it returns"],
+        "s3":        ["Section", "The plan", "how we get from the decision to the result"],
+        "page":      ["One Page", "what we ask for and what it returns, in one sentence", [["Why now", "The problem or the chance in two sentences, with the one number that shows it"], ["What we do with it", "Three short lines: a step in bold, then its owner and date"], ["The risks", "Two or three short lines: a risk in bold, then how we handle it"]], ["Cost and return", "cost"], ["What we need from you", "The decision we need: the money, the people and the date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["ask", "options", "cost", "decide"],
+      "15 minutes": ["ask", "why", "options", "cost", "plan", "decide"],
+      "30 minutes": ["ask", "s1", "why", "problem", "s2", "options", "cost", "s3", "plan", "risks", "decide"],
+      "It is read, not presented": ["ask", "why", "options", "cost", "plan", "decide"]
+    },
+    "A plan": {
+      "file": "plan", "label": "Plan",
+      "parts": {
+        "goal":      ["Statement", "the goal in one sentence"],
+        "today":     ["Scorecard", "where we are today, against the plan"],
+        "why":       ["Three Points", "why we must act now", ["Reason", "One short line that proves it"]],
+        "routes":    ["Compare Options", "the routes we considered, with the chosen one marked"],
+        "plan":      ["Steps", "the plan, with owners and dates"],
+        "risks":     ["Three Points", "the risks and how we handle each", ["Risk", "One short line on how we handle it"]],
+        "cost":      ["Cost and Return", "what the plan costs and what it returns"],
+        "start":     ["Next Steps", "what we need to start"],
+        "s1":        ["Section", "Where we are", "the starting point, in numbers"],
+        "s2":        ["Section", "The route", "the routes we compared and the one we chose"],
+        "s3":        ["Section", "Risks and cost", "what could go wrong, and what the plan costs"],
+        "page":      ["One Page", "the goal and what we need to start, in one sentence", [["Where we are today", "The starting point in two sentences, with its numbers"], ["The plan", "Three short lines: a step in bold, then its owner and date"], ["The risks", "Two or three short lines: a risk in bold, then how we handle it"]], ["Where we are, against the plan", "score"], ["What we need from you", "What we need to start, with its date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["goal", "plan", "risks", "start"],
+      "15 minutes": ["goal", "today", "routes", "plan", "risks", "start"],
+      "30 minutes": ["goal", "s1", "today", "why", "s2", "routes", "plan", "s3", "risks", "cost", "start"],
+      "It is read, not presented": ["goal", "today", "routes", "plan", "risks", "start"]
+    },
+    "A business review": {
+      "file": "review", "label": "Business review",
+      "parts": {
+        "stand":     ["Statement", "where we stand against the plan in one sentence"],
+        "score":     ["Scorecard", "the main measures against the plan and last year"],
+        "why":       ["Three Points", "what explains the result", ["Reason", "One short line with its number"]],
+        "chart":     ["Chart", "what the chart shows about the trend"],
+        "risks":     ["Three Points", "the risks and chances for the rest of the year", ["Risk or chance", "One short line with its size"]],
+        "outlook":   ["Statement", "where we expect to end the year, with the one number that shows it", "The plan and the forecast for that number, in one line"],
+        "actions":   ["Steps", "what we do to reach the plan, with owners and dates"],
+        "need":      ["Next Steps", "what we need from the audience"],
+        "s1":        ["Section", "Results", "what the numbers show"],
+        "s2":        ["Section", "Reasons", "what explains the result, and what could still change it"],
+        "s3":        ["Section", "What we do", "the forecast, the actions and what we need"],
+        "page":      ["One Page", "where we stand against the plan and what we need, in one sentence", [["Where we stand", "The result against the plan in two sentences, with its numbers"], ["Why", "Three short lines: a reason in bold, then its number"], ["What we do next", "Three short lines: a step in bold, then its owner and date"]], ["The numbers", "score"], ["What we need from you", "The decisions we need, each with its date"]]
+      },
+      "One page": ["page"],
+      "5 minutes": ["stand", "score", "why", "need"],
+      "15 minutes": ["stand", "score", "why", "chart", "actions", "need"],
+      "30 minutes": ["stand", "s1", "score", "chart", "s2", "why", "risks", "s3", "outlook", "actions", "need"],
+      "It is read, not presented": ["stand", "score", "why", "chart", "actions", "need"]
+    }
+  },
+  "guide": {
+    "file": "guide", "label": "Step-by-Step Guide",
+    "slides": [
+      ["Steps", "the whole task at a glance"],
+      ["Annotated Picture", "one slide per screen or part. The picture large, numbered circles on it, and what each circle means beside it"],
+      ["Annotated Picture", "the next screen or part. Copy this slide for each further screen; delete it if one picture is enough"],
+      ["Compare Options", "a plain table: \"If this happens\" on the left, \"Do this\" on the right. At most 4 rows"],
+      ["Key Step", "LAST: the step that causes the most mistakes, as four short commands. The fourth command is the check that proves the step worked. One \"Do not:\" line"]
+    ]
+  }
+}

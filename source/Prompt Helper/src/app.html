@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- A browser set to another language offers to translate the page. A translation would rewrite the questions, and the page draws
+     itself again after every tap, so the translation would come and go. The page therefore asks not to be translated. -->
+<meta name="google" content="notranslate">
+<title>Prompt Helper | Doosan Bobcat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23005EB8'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --blue:#005EB8; --blue-d:#004A93; --tint:#EAF2FB; --tint-2:#F3F8FD;
+  --ink:#0F1B2D; --body:#2B3748; --muted:#5A6678; --faint:#8A95A5;
+  --line:#E2E8F0; --line-2:#CBD5E1; --bg:#F5F7FA; --card:#FFFFFF;
+  --amber:#C98A1B; --amber-bg:#FBF3E2; --peach:#FCE4D6; --orange:#C55A11; --green:#2E7D4F;
+  --r:16px; --r-s:10px;
+  --sh-1:0 1px 1px rgba(15,27,45,.04),0 2px 4px -1px rgba(15,27,45,.05),inset 0 1px 0 rgba(255,255,255,.9);
+  --sh-2:0 1px 2px rgba(15,27,45,.05),0 10px 26px -10px rgba(15,27,45,.16),0 3px 8px -2px rgba(15,27,45,.05);
+  --sh-3:0 2px 4px rgba(15,27,45,.05),0 26px 52px -20px rgba(0,60,120,.30),0 6px 14px -4px rgba(15,27,45,.07);
+  --grad:linear-gradient(180deg,#0B6FD0 0%,#005EB8 100%);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--body);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 18% -140px,#DCEAF9 0,rgba(220,234,249,0) 70%),radial-gradient(700px 360px at 92% -120px,#E9F0FA 0,rgba(233,240,250,0) 70%);background-repeat:no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#B9C8DA 1px,transparent 1.2px);background-size:22px 22px;opacity:.5;
+  -webkit-mask-image:radial-gradient(1000px 420px at 50% 60px,#000 0,transparent 78%);mask-image:radial-gradient(1000px 420px at 50% 60px,#000 0,transparent 78%)}
+::selection{background:#CFE2F6;color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--ink);margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,.2)*100%);background:linear-gradient(90deg,#005EB8,#3D9BEA);border-radius:0 2px 2px 0;transition:width .55s var(--ease)}
+.top-in{max-width:1120px;margin:0 auto;height:64px;padding:0 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.logos{display:flex;align-items:center;gap:14px}
+.logos .d{height:15px}.logos .b{height:30px}
+.logos i{width:1px;height:22px;background:var(--line-2)}
+.app{justify-self:end;display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;color:var(--ink);font-size:15px;letter-spacing:-.005em}
+.ver.on{background:var(--amber-bg);color:#8A5C0B;border-color:#EAD9B0}
+.ver{cursor:default;user-select:none;font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 8px;background:#fff;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;gap:6px}
+.st{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 8px;border-radius:20px;font-size:13.5px;font-weight:600;color:var(--faint);transition:color .2s,background .2s}
+.st .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid var(--line-2);color:var(--faint);transition:all .2s}
+.st.done{color:var(--ink)}.st.done .n{background:var(--tint);border-color:var(--tint);color:var(--blue)}
+.st.cur{color:var(--blue-d);background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px -2px rgba(15,27,45,.12)}.st.cur .n{border-color:var(--blue);color:#fff;background:var(--blue)}
+.st:disabled{cursor:default}
+.st:not(:disabled):not(.cur):hover{background:#F1F4F8}
+.dash{width:14px;height:2px;border-radius:2px;background:var(--line-2);transition:background .3s}.dash.on{background:var(--blue)}
+
+/* ---------- layout ---------- */
+main{max-width:1120px;margin:0 auto;padding:36px 28px 100px}
+.screen{display:none}
+.screen.on{display:block;animation:inF .42s var(--ease) both}
+.screen.on.back{animation-name:inB}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes inF{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}*,*::before,*::after{transition:none!important;animation:none!important}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--blue)}
+h1{font-size:40px;line-height:1.08;font-weight:600;letter-spacing:-.026em}
+.lede{font-size:18px;line-height:1.45;color:var(--muted);margin:10px 0 26px;max-width:640px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--tint);color:var(--blue-d);white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,94,184,.10)}
+.chip.plain{background:#F1F4F8;color:var(--muted);box-shadow:inset 0 0 0 1px rgba(15,27,45,.06)}
+.chip.amber{background:var(--amber-bg);color:#8A5C0B}
+.chip.mono{font-family:Consolas,"Cascadia Mono",monospace;font-weight:500;background:#F1F4F8;color:var(--body)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- links ---------- */
+.link{border:0;background:none;color:var(--blue);font-weight:600;margin-top:18px;display:inline-flex;gap:6px;align-items:center}
+.link:hover{color:var(--blue-d)}
+
+/* ---------- numbered steps ---------- */
+ol.nums{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:14px}
+ol.nums>li{counter-increment:n;position:relative;padding-left:40px;min-height:26px}
+ol.nums>li::before{content:counter(n);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--blue-d);font-weight:700;font-size:13px;display:grid;place-items:center}
+kbd{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:#F1F4F8;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--ink)}
+b{color:var(--ink);font-weight:600}
+
+/* ---------- job cards ---------- */
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.job{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh-1);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s}
+.job:hover,.job:focus-visible{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:#9FBDE0}
+.job.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 0 0 5px rgba(0,94,184,.12),var(--sh-2)}
+.job.hero{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:22px 26px;background:radial-gradient(520px 260px at 82% 50%,#DDEBFA 0,rgba(221,235,250,0) 72%),linear-gradient(105deg,#fff 40%,var(--tint-2) 100%)}
+.job .txt{flex:1;min-width:0;display:flex;flex-direction:column;align-self:stretch}
+.job h2{font-size:24px;font-weight:600;letter-spacing:-.015em}
+.job.hero h2{font-size:30px;letter-spacing:-.02em}
+.job p{margin:6px 0 14px;color:var(--muted);font-size:16px;max-width:400px}
+.job .chips{display:flex;flex-wrap:wrap;gap:6px}
+.job.hero .txt{justify-content:center}.job.hero .go{margin-top:20px}
+.job:not(.hero) .txt{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+.job:not(.hero) h2,.job:not(.hero) p{grid-column:1/-1}
+.job .go{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--blue-d);background:var(--tint);padding:8px 14px 8px 16px;border-radius:22px;transition:background .25s,color .25s,box-shadow .25s}
+.job:hover .go,.job:focus-visible .go{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(0,94,184,.6)}
+.job .go svg{transition:transform .25s var(--ease)}
+.job:hover .go svg,.job:focus-visible .go svg{transform:translateX(4px)}
+.fan{position:relative;flex:none;width:450px;height:186px}
+.fan img{position:absolute;width:272px;border-radius:8px;border:1px solid #C5D2E2;box-shadow:0 14px 30px -14px rgba(0,50,110,.45),0 2px 6px rgba(15,27,45,.08);background:#fff;transition:transform .45s var(--ease)}
+.fan img:nth-child(1){left:0;top:24px;transform:rotate(-4deg)}
+.fan img:nth-child(2){left:88px;top:6px;transform:rotate(-1deg)}
+.fan img:nth-child(3){left:176px;top:20px;transform:rotate(3deg)}
+.job:hover .fan img:nth-child(1),.job:focus-visible .fan img:nth-child(1){transform:rotate(-6deg) translate(-10px,2px)}
+.job:hover .fan img:nth-child(3),.job:focus-visible .fan img:nth-child(3){transform:rotate(5deg) translate(10px,2px)}
+.pair{position:relative;height:102px;margin:0 0 8px}
+.pair img{position:absolute;width:160px;border-radius:6px;border:1px solid var(--line-2);box-shadow:var(--sh-2);background:#fff;transition:transform .45s var(--ease)}
+.pair img:nth-child(1){left:0;top:10px;transform:rotate(-2.5deg)}
+.pair img:nth-child(2){left:112px;top:4px;transform:rotate(2deg)}
+.job:hover .pair img:nth-child(2),.job:focus-visible .pair img:nth-child(2){transform:rotate(3.5deg) translateX(8px)}
+.review{height:102px;margin:0 0 8px;display:grid;gap:5px;align-content:center}
+.review div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 11px;font-size:13.5px;color:var(--ink);box-shadow:var(--sh-1);max-width:400px}
+.review div:nth-child(2){margin-left:18px}.review div:nth-child(3){margin-left:36px}
+.review .q{width:22px;height:22px;border-radius:50%;background:var(--amber-bg);color:#8A5C0B;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+
+/* ---------- details ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh-1)}
+.panel h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.f{margin-bottom:13px}.f:last-child{margin-bottom:0}
+.f.pick.lead{margin-bottom:5px}   /* a question in two rows: its second row follows closely */
+/* the second row hangs under the first on a thin elbow line and starts further right: it reads as "then choose within it" (decision 74) */
+.f.pick.sub{position:relative;padding-left:26px}
+.f.pick.sub::before{content:"";position:absolute;left:11px;top:-5px;width:11px;height:calc(50% + 5px);border-left:1.5px solid #B4C0D0;border-bottom:1.5px solid #B4C0D0;border-bottom-left-radius:7px}
+.f label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;font-weight:600;color:var(--ink);margin-bottom:6px;font-size:15px;transition:color .15s}
+.f label .eg{font-weight:400;font-size:13px;color:var(--muted);transition:opacity .2s}
+.f:focus-within label{color:var(--blue-d)}
+.f input,.f select{width:100%;height:42px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r-s);background:#FBFCFE;box-shadow:inset 0 1px 2px rgba(15,27,45,.05);transition:border-color .15s,box-shadow .15s,background .15s;font-size:16px;color:var(--ink)}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235A6678' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f input:hover,.f select:hover{border-color:#A9B6C7}
+.f input:focus,.f select:focus{outline:0;background:#fff;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 0 0 5px rgba(0,94,184,.13)}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#E9EEF4;border-radius:11px;padding:4px;gap:4px;box-shadow:inset 0 1px 2px rgba(15,27,45,.07)}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - (var(--n,3) - 1)*4px)/var(--n,3));transform:translateX(calc(var(--i,0)*(100% + 4px)));
+  background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(15,27,45,.12),0 3px 8px -3px rgba(15,27,45,.18);transition:transform .32s cubic-bezier(.3,1.25,.5,1)}
+.seg button{position:relative;border:0;background:none;border-radius:8px;padding:9px 8px;font-weight:600;font-size:14.5px;color:var(--muted);transition:color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{color:var(--blue-d)}
+.hint{font-size:14px;color:var(--muted);margin:9px 2px 0}
+.opt+.opt{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+.opt-h{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:10px;font-size:15px}
+.have{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.have li{display:flex;gap:10px;align-items:flex-start}
+.have svg{color:var(--blue);margin-top:3px}
+
+/* ---------- prompt ---------- */
+.run{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.rs{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding-bottom:18px}
+.rs::before{content:"";position:absolute;left:16.25px;top:36px;bottom:2px;width:1.5px;background:var(--line-2)}
+.rs:last-child{padding-bottom:0}.rs:last-child::before{display:none}
+.rs .n{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--blue),0 0 0 5px rgba(0,94,184,.08);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14.5px;position:relative;z-index:1}
+.rs h4{margin:5px 0 3px;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.rs p{margin:0;color:var(--muted);font-size:15px}
+.rs .act{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line-2);background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 2px rgba(15,27,45,.06);transition:all .18s var(--ease);text-decoration:none}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{transition:transform .25s var(--ease)}
+#next:hover:not(:disabled) svg{transform:translateX(3px)}#back:hover svg{transform:translateX(-3px)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--grad);border-color:#00539F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 18px -8px rgba(0,94,184,.7),0 1px 2px rgba(0,50,110,.3)}
+.btn.pri:hover{background:linear-gradient(180deg,#0A66C2,#00529F);border-color:#004A93;color:#fff;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 22px -8px rgba(0,94,184,.75),0 1px 2px rgba(0,50,110,.3)}
+.btn.big{height:50px;padding:0 24px;font-size:17px;border-radius:12px}
+.btn.ok,.btn.ok:hover{background:linear-gradient(180deg,#37935E,#2E7D4F);border-color:#276B44;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px -8px rgba(46,125,79,.7)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted);box-shadow:none}
+.btn.ghost:hover{background:#EEF2F6;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.pri:disabled{opacity:1;background:#B9CDE4;border-color:#B9CDE4}
+/* The ring draws the eye to the next button to press: three times, then it rests. ".stay" keeps it going: the template was skipped. */
+#copy,#tpl{position:relative}
+.btn.nudge::after{content:"";position:absolute;inset:-1px;border-radius:inherit;animation:ring 2s ease-out .6s 3}
+.btn.nudge.stay::after{animation-iteration-count:infinite}
+.btn.nudge.ok::after{animation:none}
+/* The template step must not be missed: it comes before the prompt, its button is blue like "Copy prompt", and its sentence
+   starts with a marked "Required." until the template is downloaded. */
+.rs p b.need{color:#8A5C0B;background:var(--amber-bg);border-radius:5px;padding:0 5px;margin-right:2px}
+.rs p b.need.got{color:#1F6B41;background:#E3F3EA}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(0,94,184,.45)}100%{box-shadow:0 0 0 14px rgba(0,94,184,0)}}
+/* ---------- where things go: one drawing of the Copilot chat, with a numbered arrow for the template, the prompt and Send ---------- */
+.rcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.rcol .pv{flex:1 1 auto}
+.keys{white-space:nowrap}
+.where{margin:0}
+.w-win{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
+.w-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:linear-gradient(#FDFEFF,#F8FAFC);font-size:13.5px;color:var(--muted)}
+.w-bar img{width:18px;height:18px;flex:none}
+.w-bar b{font-size:14px}
+.w-bar span{margin-left:auto;font-size:12px;border:1px solid var(--line-2);border-radius:20px;padding:1px 9px;background:#fff;color:var(--body);white-space:nowrap}
+.w-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:12px 14px 14px;align-items:end}
+.w-call{display:grid;justify-items:start;gap:1px;min-width:0;font-size:13px;line-height:1.3;color:var(--muted)}
+.w-call .t{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.w-call .t i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:11.5px;display:grid;place-items:center;flex:none}
+.w-call .t b{font-size:14px}
+.w-call small{font-size:12.5px;white-space:nowrap}
+.w-call svg{width:12px;height:20px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:2px 0 3px 12px}
+.w-call.mid{justify-items:center}.w-call.mid svg{margin-left:0}
+.w-call.end{justify-items:end}.w-call.end svg{margin:2px 12px 3px 0}
+.w-left{display:flex;align-items:center;gap:8px;min-width:0}
+.w-plus{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;font-weight:600;color:var(--blue);background:#fff;box-shadow:0 0 0 2px var(--blue),0 0 0 6px rgba(0,94,184,.12);flex:none;margin:6px}
+.w-file{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;font-size:11.5px;letter-spacing:-.01em;color:var(--ink)}
+.w-file svg{width:13px;height:13px;color:var(--blue)}
+.w-msg{height:44px;display:flex;align-items:center;justify-content:center;padding:0 10px;border:1.5px dashed var(--blue);border-radius:12px;background:var(--tint-2);color:var(--blue-d);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;min-width:0}
+.w-send{width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:4px 0;justify-self:end}   /* at the right, under its arrow */
+.w-send svg{width:16px;height:16px}
+.where figcaption{margin-top:5px;font-size:11px;line-height:1.3;color:var(--faint)}
+.pv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden;display:flex;flex-direction:column}
+#s3 .two{align-items:stretch}
+.pv-h{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(#FDFEFF,#F8FAFC)}
+.pv-h b{font-size:14.5px}
+.pv-h .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pv-h{flex-wrap:wrap;row-gap:0}   /* in a narrow column the two buttons go under the title; nothing is cut */
+.pv-b{position:relative;flex:1 1 auto}
+.pv-b pre{display:none}.pv-b.open pre{display:block}.pv-b.open .tells{display:none}
+/* what the prompt tells Copilot, in plain words: the part of the prompt a person can use without reading the prompt */
+#opts .chip{padding:0 7px;font-size:11.5px;line-height:18px}
+.tells{list-style:none;margin:0;padding:12px 18px 14px;display:grid;gap:7px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.tells li{display:flex;gap:10px;align-items:flex-start}
+.tells svg{width:16px;height:16px;padding:3px;border-radius:50%;background:var(--tint);color:var(--blue);stroke-width:2.8;flex:none;margin-top:2px;box-sizing:content-box}
+.pv-b pre{margin:0;padding:18px 20px 24px;font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:12.6px;line-height:1.62;white-space:pre-wrap;word-break:break-word;color:#27364A}
+.pv-b pre .h{display:inline-block;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d)}
+.pv-b pre .h1{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+.count{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}.count.warn{color:#8A5C0B;font-weight:600}
+.rs .n{transition:background .25s,color .25s}.rs.done .n{background:var(--grad);color:#fff}.rs.done .n svg{width:15px;height:15px;stroke-width:2.8}
+.rs.done::before{background:var(--blue)}
+.pv-f{border-top:1px solid var(--line);padding:8px 14px;display:flex;justify-content:center;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.nav .info{display:flex;align-items:center;gap:8px}
+.nav .info svg{color:var(--orange)}
+
+/* ---------- power user ---------- */
+#s4 .panel{padding:16px 24px 18px}#s4 .stick .panel{padding:14px 18px 16px}#s4 .f input{height:40px}#s4 .lede{margin-bottom:18px}#s4 h1{font-size:34px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.pq{padding:10px 0 11px;border-top:1px solid var(--line)}
+.pq:first-child{border-top:0;padding-top:2px}.pq:last-child{padding-bottom:0}
+.pq-h{display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;height:21px}
+.pq-h b{font-size:15px;line-height:21px;white-space:nowrap;flex:none}
+.pq-h span{font-size:13px;line-height:21px;color:var(--muted);transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pq.set .pq-h span{color:var(--blue-d);font-weight:600}
+.who{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:end}
+#s4 .stick .panel{order:-1}
+#s4 .who label{font-size:14.5px}
+.who .f{margin:0}
+/* ---------- the Microsoft Copilot icon: Microsoft's own file, unchanged, shown only where the app points at Copilot ---------- */
+.cp{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:5px}
+.opt-h .cp,.nav .info .cp{margin-right:0}
+.chat .row .bot{background:#fff;box-shadow:0 0 0 1px var(--line-2),0 6px 12px -6px rgba(15,27,45,.35)}
+.chat .bot img{width:20px;height:20px;display:block}
+.who+.pq{margin-top:12px}
+.chat .ai{overflow-y:auto}
+/* ---------- when the page fails: a red bar that says so and offers a way on, never a blank or frozen screen ---------- */
+#crash{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#B3261E;color:#fff;padding:10px 18px;font-size:14.5px}
+#crash span{flex:1 1 260px}
+#crash button{border:1px solid #fff;background:none;color:#fff;border-radius:6px;padding:4px 12px;font-weight:600;white-space:nowrap}
+#crash button:hover,#crash button:focus-visible{background:#fff;color:#B3261E}
+noscript{display:block;max-width:640px;margin:60px auto;padding:0 28px;font-size:18px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.have .ft{margin-left:auto;display:flex;gap:4px;flex:none;padding-left:8px}
+.have .ft img{width:20px;height:20px;display:block}
+.stick{position:sticky;top:84px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}   /* minmax(0,1fr): a long line inside must never widen the column over its neighbour */
+#s4 .seg button{padding:5px 6px;font-size:14px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:18px;display:grid;gap:12px}
+.chat .cap{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.chat .cap i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:live 2.4s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(46,125,79,.45)}70%,100%{box-shadow:0 0 0 7px rgba(46,125,79,0)}}
+.chat .row{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.chat .bot{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 6px 12px -6px rgba(0,94,184,.7)}
+.chat .bot svg{width:15px;height:15px;stroke-width:2.1}
+.chat .me{justify-self:end;max-width:84%;background:var(--grad);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:14.5px;box-shadow:0 8px 16px -10px rgba(0,94,184,.7)}
+.chat .ai{background:var(--tint-2);border:1px solid #DCE8F5;border-radius:4px 14px 14px 14px;padding:13px 15px;font-size:14px;line-height:1.45;color:var(--ink);min-height:132px}
+.chat .ai.swap{animation:swap .38s var(--ease)}
+@keyframes swap{from{opacity:.15;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+.chat .ai p{margin:0 0 9px}.chat .ai p:last-child{margin-bottom:0}
+.chat .ai ul{margin:0 0 9px;padding-left:19px}.chat .ai li{margin-bottom:4px}
+.chat .ai table{border-collapse:collapse;width:100%;margin:0 0 9px;font-size:13px;line-height:1.35;background:#fff}
+.chat .ai th{background:var(--blue);color:#fff;text-align:left;font-weight:600}
+.chat .ai th,.chat .ai td{border:1px solid #D5E0EC;padding:5px 8px;vertical-align:top}
+.chat .ai .dim{color:var(--muted);font-size:13.5px}
+/* More options: a card of its own, quieter than the cards a person must read (dashed, no shadow). It turns solid blue only when
+   something in it has been changed, so a power user sees their settings and a new user sees that nothing is needed. */
+.panel.more{display:flex;align-items:center;gap:12px;padding-top:13px;padding-bottom:13px;background:none;border-style:dashed;border-color:var(--line-2);box-shadow:none}
+.more>svg{color:var(--muted);flex:none}
+.more-t{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1px}
+.more-t b{font-size:15px}
+.more-t span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+.more .btn{height:36px;padding:0 14px;font-size:14.5px;flex:none}
+.more.set{border-style:solid;border-color:#C9DDF3;background:var(--tint-2)}
+.more.set>svg{color:var(--blue)}
+.more.set .more-t span{color:var(--blue-d);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* a long list stays on one line; the whole list is in the hover text */
+/* ---------- simulated screenshots (placeholders until real ones are taken) ---------- */
+.sim{margin:0;width:226px;flex:none}
+.sim-box{background:linear-gradient(#F8FAFC,#F1F4F8);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;color:var(--body);box-shadow:var(--sh-1)}
+.sim figcaption{margin-top:5px;font-size:11px;line-height:1.3;color:var(--faint)}
+.sim figcaption b{color:#8A5C0B;font-weight:600}
+.sim-menu{background:#fff;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;box-shadow:0 6px 14px -8px rgba(15,27,45,.3)}
+.sim-menu div{display:flex;align-items:center;gap:6px;padding:2px 9px;border-top:1px solid #EEF2F6}
+.sim-menu div:first-child{border-top:0}
+.sim-menu .on{background:var(--tint);color:var(--blue-d);font-weight:600}
+.sim-menu .on svg{margin-left:auto;width:12px;height:12px;stroke-width:3}
+.sim-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:5px 10px 5px 5px;color:var(--faint)}
+.sim-plus{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;color:var(--blue);font-weight:600;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.sim-file{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px 2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;border:1px solid var(--line-2);border-radius:7px;padding:3px 8px;font-size:11px;color:var(--ink)}
+.sim-file svg{width:12px;height:12px;color:var(--blue);flex:none}
+#s3 .rs{padding-bottom:11px}#s3 .panel{padding:22px 24px}#s3 .lede{margin-bottom:20px}#s3 h1{font-size:34px}#s3 .btn.big{height:46px}#s3{margin-bottom:-18px}
+.rs .with-sim{display:flex;gap:18px;align-items:flex-start}
+.rs .with-sim>div{flex:1;min-width:0}
+@media (max-width:1100px){.rs .with-sim{flex-direction:column;gap:8px}.w-call small{white-space:normal;text-align:inherit}.w-call.mid small{text-align:center}}
+@media (min-width:901px) and (max-width:1100px){.w-file{display:none}}   /* two narrow columns: the file's name gives its room to the message box */   /* a narrow column: the illustration goes under the words, not beside them */
+/* ---------- second polish pass ---------- */
+body{animation:boot .5s var(--ease) both}
+@keyframes boot{from{opacity:0}to{opacity:1}}
+.mark{width:26px;height:26px;display:block;flex:none}   /* the Microsoft Copilot icon beside the app's name (decision 57) */
+.f{position:relative}
+.f.filled input{padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23005EB8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;animation:tickin .3s var(--ease)}
+@keyframes tickin{from{background-position:right 14px top 70%}to{background-position:right 14px center}}
+.key{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--faint);margin-right:2px;transition:opacity .2s}
+.key kbd{font-family:inherit;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;color:var(--muted)}
+.key.off{opacity:0}
+.link{border-radius:8px;padding:6px 10px 6px 8px;margin-left:-8px;transition:background .2s,color .2s}
+.link:hover{background:var(--tint)}
+.have li{padding:2px 0}
+.panel,.pv,.chat{transition:box-shadow .3s var(--ease)}
+main{padding-top:clamp(36px,calc((100vh - 900px)*.4 + 36px),120px)}
+@media (min-width:1800px) and (min-height:1040px){   /* a 1080p screen in full-screen mode (F11) */
+  body{zoom:1.14}
+  main{padding-top:54px}
+}
+/* ---------- third polish pass ---------- */
+.f .seg button{padding:8px 2px;font-size:14.5px;white-space:nowrap}
+.seg.many button,#s4 .seg.many button{font-size:13.5px;padding-left:0;padding-right:0;letter-spacing:-.005em}
+.screen.on .jobs>*,.screen.on .two>*,.screen.on .pgrid>*{animation:rise .6s var(--ease) backwards}
+.screen.on .jobs>:nth-child(2),.screen.on .two>:nth-child(2),.screen.on .pgrid>:nth-child(2){animation-delay:.08s}
+.screen.on .jobs>:nth-child(3){animation-delay:.16s}
+.screen.on h1{animation:rise .5s var(--ease) backwards}.screen.on .lede{animation:rise .5s .04s var(--ease) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.job::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(0,94,184,.10),rgba(0,94,184,0) 70%)}
+.job:hover::after,.job:focus-visible::after{opacity:1}
+.fan img,.pair img{animation:float 7s ease-in-out infinite alternate}
+.fan img:nth-child(2),.pair img:nth-child(2){animation-delay:-2.4s}.fan img:nth-child(3){animation-delay:-4.6s}
+@keyframes float{to{translate:0 -5px}}
+.dots{display:inline-flex;gap:5px;padding:6px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.25;animation:dot 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+/* ---------- one size for every row of choices, and rows that never move ---------- */
+.seg button,.f .seg button,#s4 .seg button{padding:7px 4px;font-size:14.5px;line-height:22px;white-space:nowrap}
+.seg.many button,#s4 .seg.many button{font-size:13.5px;padding-left:0;padding-right:0}
+.f.pick label{flex-wrap:nowrap;height:21px;line-height:21px}
+.f.pick label>span:first-child{white-space:nowrap;flex:none}
+.f.pick label .eg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:21px}
+.hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:21px;line-height:21px}
+.opt-h{height:24px;white-space:nowrap}
+/* ---------- footer nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(15,27,45,.25)}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.nav .info{color:var(--muted);font-size:14.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .sp{margin-left:auto}
+.nav .link{flex:none;font-size:14.5px}
+@media (max-height:860px){
+  .fan{height:150px;width:372px}.fan img{width:216px}.fan img:nth-child(2){left:74px}.fan img:nth-child(3){left:148px}
+  .pair,.review{height:92px}.pair img{width:148px}.pair img:nth-child(2){left:104px}
+  .review div{padding:3px 10px;font-size:13px}.review{gap:4px}
+  .job{padding:18px 22px}.job.hero{padding:16px 22px}.job.hero h2{font-size:26px}.job h2{font-size:21px}.job p{margin:4px 0 10px;font-size:15px}.job .go{padding:5px 12px 5px 14px}
+  main{padding-top:26px}h1{font-size:31px}.lede{font-size:16.5px;margin:8px 0 20px}
+  .f{margin-bottom:14px}.f input,.f select{height:42px}.panel{padding:22px}
+  .pq{padding:6px 0 7px}.chat .ai{min-height:110px}
+  .rs{padding-bottom:13px}.opt+.opt{margin-top:16px;padding-top:16px}.hint{min-height:0}
+}
+@media (max-width:900px){
+  .jobs,.two,.pgrid{grid-template-columns:1fr}.stick{position:static}.job.hero{flex-direction:column;align-items:flex-start}.fan{width:100%;max-width:470px}
+  h1{font-size:32px}.stepper .lbl{display:none}.top-in{grid-template-columns:auto 1fr auto}
+}
+/* ---------- short windows: a laptop at 125% or 150% scaling leaves only 600 to 750 px of height ---------- */
+@media (max-height:760px){
+  .top-in{height:50px}.logos .d{height:13px}.logos .b{height:25px}.stick{top:64px}
+  main{padding:14px 28px 70px}
+  .eyebrow{margin-bottom:3px;font-size:11px}
+  h1,#s4 h1,#s3 h1{font-size:25px}
+  .lede,#s4 .lede,#s3 .lede{font-size:15px;margin:3px 0 12px}
+  .nav-in{padding:8px 28px}.nav .btn{height:38px}
+  .panel{padding:15px 18px}#s4 .panel{padding:10px 18px 12px}#s4 .stick .panel{padding:10px 14px 12px}#s3 .panel{padding:14px 18px}
+  .seg{padding:3px}.seg::before{top:3px;bottom:3px;left:3px;width:calc((100% - 6px - (var(--n,3) - 1)*4px)/var(--n,3))}
+  .seg button,.f .seg button,#s4 .seg button{padding:4px 4px;line-height:20px;font-size:14px}
+  .seg.many button,#s4 .seg.many button{font-size:13px}
+  .pq{padding:5px 0 6px}.pq-h{margin-bottom:3px}.pq-h b{font-size:14px}
+  .f{margin-bottom:8px}.f input,#s4 .f input{height:34px;font-size:15px}.f label{margin-bottom:3px;font-size:14px}.f label .eg{font-size:12.5px}
+  .jobs,.two,.pgrid{gap:16px}
+  .link{margin-top:8px}ol.nums{gap:8px}
+  .fan{height:112px;width:296px}.fan img{width:172px}.fan img:nth-child(1){top:16px}.fan img:nth-child(2){left:60px;top:4px}.fan img:nth-child(3){left:120px;top:12px}
+  .pair,.review{height:66px;margin-bottom:4px}.pair img{width:104px}.pair img:nth-child(2){left:74px}
+  .review div{padding:0 8px;font-size:12px}.review{gap:3px}.review .q{width:16px;height:16px;font-size:10px}
+  .job{padding:12px 18px}.job.hero{padding:12px 18px}.job h2{font-size:19px}.job.hero h2{font-size:22px}.job p{font-size:14px;margin:2px 0 7px}
+  .job .go,.job.hero .go{padding:3px 10px 3px 12px;font-size:14px}.job.hero .go{margin-top:10px}
+  .rs{grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:7px}#s3 .rs{padding-bottom:7px}
+  .rs .n{width:28px;height:28px;font-size:13px}.rs::before{left:13.25px;top:30px}
+  .rs h4{font-size:15.5px;margin:3px 0 0}.rs p{font-size:14px}.rs .act{margin-top:6px}
+  #s3 .btn.big{height:38px;font-size:15.5px;padding:0 18px}.rs .btn{height:36px}
+  .sim{width:196px}.sim-box{padding:6px}.sim figcaption{display:none}
+  .chat{padding:12px;gap:8px}.chat .me{font-size:13.5px;padding:7px 11px}.chat .ai{font-size:13px;padding:9px 11px;min-height:84px}
+  .chat .ai p{margin-bottom:6px}.chat .ai ul{margin-bottom:6px}
+  .opt+.opt{margin-top:9px;padding-top:10px}.opt-h{margin-bottom:6px;font-size:14px}
+  .have{gap:5px;font-size:14px}.panel h3{margin-bottom:8px}.panel.more{padding-top:7px;padding-bottom:7px}.more .btn{height:30px}.side{gap:12px}
+  .pv-h{padding:8px 14px}.tags{padding:8px 14px 0}.tells{padding:8px 14px 10px;gap:4px;font-size:14px}.rcol{gap:12px}.w-bar{padding:5px 12px}.w-in{padding:8px 12px 10px}.w-call svg{height:14px;margin-top:1px;margin-bottom:2px}.w-msg{height:38px}.w-plus{width:28px;height:28px;margin:5px}.pv-b pre{padding:12px 14px 16px;font-size:12px}.pv-f{padding:3px}
+}
+@media (max-height:660px){
+  #s4 .pq{padding:2px 0 3px}#s4 .pq-h{margin-bottom:1px}#s4 .panel{padding:8px 16px 9px}#s4 .stick .panel{padding:8px 12px 9px}
+  #s4 .f label{margin-bottom:1px}#s4 .f input{height:30px}.stick{gap:9px}
+  .chat{padding:9px;gap:6px}.chat .me{padding:5px 10px}.chat .ai{padding:7px 10px;font-size:12.5px;line-height:1.38}.chat .cap{font-size:11px}
+  main{padding-top:10px}
+  .eyebrow{display:none}
+  h1,#s4 h1,#s3 h1{font-size:22px}
+  .lede,#s4 .lede,#s3 .lede{font-size:14px;margin:2px 0 9px}
+  .pq{padding:3px 0 4px}.f{margin-bottom:6px}
+  .sim{display:none}.pair,.review{display:none}
+  .where figcaption{display:none}.w-call small{display:none}.tells{gap:3px;font-size:13.5px}
+  .fan{height:92px;width:250px}.fan img{width:142px}.fan img:nth-child(2){left:52px}.fan img:nth-child(3){left:104px}
+  .chat .ai{min-height:70px}
+}
+/* ---------- narrow windows: the app snapped to half a screen beside Copilot ---------- */
+h1:focus{outline:none}
+main{overflow-x:clip}   /* a screen sliding in must never widen the page */
+.btn,.st,.chip{white-space:nowrap}
+.f:not(.pick) label .eg{flex-basis:100%}
+.chat .ai ul ul{margin:2px 0 4px;padding-left:16px;list-style:"\2013  "}
+.pv-h{min-width:0}.count{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.pv-h b{white-space:nowrap}
+@media (max-width:1100px){
+  .top-in{grid-template-columns:auto 1fr auto;gap:12px;padding:0 18px}.stepper{justify-self:center;gap:3px}
+  .st .lbl{display:none}.st.cur .lbl{display:inline}.dash{width:8px}
+  main{padding-left:18px;padding-right:18px}.nav-in{padding-left:18px;padding-right:18px}
+  /* the effect of a choice gets its own line under the question, so it is never cut and the row still never moves */
+  .pq-h,.f.pick label{flex-direction:column;align-items:flex-start;height:auto;gap:0}
+  .pq-h span,.f.pick label .eg{max-width:100%}
+  .who{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:820px){
+  .app{font-size:0;gap:6px}.app .ver{font-size:11.5px}
+  .logos{gap:9px}.logos .d{height:11px}.logos .b{height:22px}
+  .key{display:none}.nav .info{font-size:13px}
+  .rs .with-sim{flex-direction:column;gap:8px}
+}
+@media (max-height:620px){
+  .top-in{height:44px}.stick{top:56px}
+  .lede,#s4 .lede,#s3 .lede{display:none}h1,#s4 h1,#s3 h1{margin-bottom:8px}
+  main{padding-bottom:60px}.nav-in{padding-top:5px;padding-bottom:5px}.nav .btn{height:34px}
+  .seg button,.f .seg button,#s4 .seg button{padding:3px 4px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.4A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 1.9M12 17h.01"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="top-in">
+  <div class="logos"><img class="d" alt="Doosan" src="{{DOOSAN_SMALL}}"><i></i><img class="b" alt="Bobcat" src="{{BOBCAT_SMALL}}"></div>
+  <nav class="stepper" id="stepper" aria-label="Steps"></nav>
+  <div class="app"><img class="mark" data-cp alt="Microsoft Copilot">Prompt Helper <span class="ver" id="ver" title="{{VERSION}}">{{VERSION}}</span></div>
+</div></header>
+
+<main>
+  <!-- 1 Job -->
+  <section class="screen" id="s1">
+    <div class="eyebrow">Step 1 of 3</div>
+    <h1>What do you want Copilot to do?</h1>
+    <p class="lede">Pick one. You answer a few questions. Copilot does the work.</p>
+    <div class="jobs" id="jobs"></div>
+  </section>
+
+  <!-- 2 Details -->
+  <section class="screen" id="s2">
+    <div class="eyebrow">Step 2 of 3</div>
+    <h1 id="qTitle">A few details</h1>
+    <p class="lede">A few words per answer is enough. Copilot asks for the rest.</p>
+    <div class="two">
+      <div class="panel" id="form"></div>
+      <div class="side" id="side"></div>
+    </div>
+  </section>
+
+  <!-- 3 Prompt -->
+  <section class="screen" id="s3">
+    <div class="eyebrow">Step 3 of 3</div>
+    <h1>Your prompt is ready</h1>
+    <p class="lede" id="runLede">Follow the steps.</p>
+    <div class="two">
+      <div>
+        <div class="panel"><div class="run" id="run"></div></div>
+      </div>
+      <div class="rcol">
+      <figure class="where" id="where"></figure>
+      <div class="pv">
+        <div class="pv-h"><b>Your prompt tells Copilot</b>
+          <span class="sp"><button class="btn ghost" id="opts" type="button" data-go="4" aria-label="More options" style="height:34px;padding:0 10px;font-size:14px"><svg class="i"><use href="#i-tune"/></svg>Options</button>
+            <button class="btn ghost" id="txt" type="button" aria-label="Download the prompt as a text file" style="height:34px;padding:0 10px;font-size:14px"><svg class="i"><use href="#i-down"/></svg>.txt</button></span></div>
+        <div class="tags" id="tags"></div>
+        <div class="pv-b" id="pvb"><ul class="tells" id="tells"></ul><pre id="pre"></pre></div>
+        <div class="pv-f"><button class="btn ghost" id="more" type="button" aria-expanded="false" style="height:36px;font-size:14px">Show the whole prompt</button><span class="count" id="count"></span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 More options: a side door from Details, not a step -->
+  <section class="screen" id="s4">
+    <div class="eyebrow">More options</div>
+    <h1>How should Copilot answer you?</h1>
+    <p class="lede">Choose what you prefer. The example changes.</p>
+    <div class="pgrid">
+      <div class="stick">
+        <div class="chat"><div class="cap"><i></i>Live example</div>
+          <div class="me">Is my recommendation ready for the leadership meeting?</div>
+          <div class="row"><span class="bot"><img data-cp alt="Microsoft Copilot"></span><div class="ai" id="ai"></div></div></div>
+        <div class="panel">
+          <div class="who">
+            <div class="f"><label for="p_name"><span>What is your first name?</span></label><input id="p_name" data-p="name" type="text" autocomplete="off" maxlength="40"></div>
+            <div class="f"><label for="p_role"><span>What is your job title?</span><span class="eg">For example: Strategy manager</span></label><input id="p_role" data-p="role" type="text" autocomplete="off" maxlength="60"></div>
+          </div>
+          <div class="pq" data-q="speed"><div class="pq-h"><b>How many questions should Copilot ask?</b><span id="speedHint"></span></div><div class="seg" data-seg="speed">
+            <button type="button" data-v="fast">About 3</button><button type="button" data-v="full">Up to 10</button></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div id="prefs"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="nav"><div class="nav-in">
+  <button class="btn ghost" id="back" type="button"><svg class="i"><use href="#i-back"/></svg>Back</button>
+  <span class="info" id="info"></span>
+  <button class="link" id="puReset" type="button" style="margin:0">Reset to normal</button>
+  <span class="sp"></span>
+  <span class="key" id="key">or press <kbd>Enter</kbd></span>
+  <button class="btn pri" id="next" type="button">Continue<svg class="i"><use href="#i-arrow"/></svg></button>
+</div></div>
+
+<div class="sr" id="say" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript. Open it in Microsoft Edge or Google Chrome.</noscript>
+<script>
+/* First, and on its own: if anything below fails, the person sees a red bar with a way on, not a blank or frozen page. */
+(function(){
+  function crash(){
+    if (document.getElementById("crash")) return;
+    var bar = document.createElement("div"); bar.id = "crash"; bar.setAttribute("role", "alert");
+    var msg = document.createElement("span"); msg.textContent = "Something went wrong on this page. Your answers are kept. Click Reload.";
+    var again = document.createElement("button"); again.type = "button"; again.textContent = "Reload";
+    again.onclick = function(){ location.reload(); };
+    var fresh = document.createElement("button"); fresh.type = "button"; fresh.textContent = "Start again";
+    fresh.onclick = function(){ try { sessionStorage.removeItem("ph.session"); } catch(e){} location.href = location.href.split("#")[0]; };
+    bar.appendChild(msg); bar.appendChild(again); bar.appendChild(fresh); document.body.appendChild(bar);
+  }
+  window.addEventListener("error", function(e){ if (e && e.message) crash(); });   /* a script error, not a picture that failed to load */
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* One PowerPoint template for each variant (4 purposes x 4 times, and the guide), built by tools/make_variants.py and packed
+   by tools/build.py. A .pptx is a zip of many small files, and most of them (the design, the layouts, the logos) are the same in
+   every template. PACK.pool holds each different file once, still compressed; PACK.files lists, for each template, which pool
+   entries it is made of. templateBytes() writes them out as a zip again, so nothing has to be unpacked in the browser.
+   VARIANTS is src/variants.json: the same slide stories the templates were built from, used here to name the slides in the prompt. */
+var PACK = {{TEMPLATES}};
+var VARIANTS = {{VARIANTS}};
+/* The name of the downloaded template: easy to spot in the Downloads folder, with its variant and the day it was downloaded.
+   "Prompt Helper Template - Recommendation 15 min - 2026-11-29.pptx". Year-month-day reads the same in every country and sorts in order.
+   The prompt never quotes the name, so a template downloaded on another day still fits. */
+var TEMPLATE_LABEL = "Prompt Helper Template";
+function deckKind(){ return VARIANTS.deck[state.answers.kind] || VARIANTS.deck[Object.keys(VARIANTS.deck)[0]]; }
+function deckTime(){ return VARIANTS.times[state.answers.live] ? state.answers.live : "15 minutes"; }
+function templateKey(){   /* which of the packed templates fits the choices on the Details screen */
+  return state.job === "swi" ? VARIANTS.guide.file : deckKind().file + "-" + VARIANTS.times[deckTime()];
+}
+function templateWhat(){   /* the variant, as it stands in the file's name: "Recommendation 15 min" */
+  if (state.job === "swi") return VARIANTS.guide.label;
+  var t = VARIANTS.times[deckTime()];
+  return deckKind().label + " " + (t === "read" ? "to read" : t === "page" ? "one page" : t + " min");
+}
+function story(){   /* the slides of the chosen template after its cover, as the prompt names them: "- Statement: the recommendation in one sentence." */
+  var parts = state.job === "swi" ? VARIANTS.guide.slides : deckKind()[deckTime()].map(function(k){ return deckKind().parts[k]; });
+  return parts.map(function(x){ return "- " + x[0] + (x[0] === "Section" ? ": \"" + x[1] + "\"." : ": " + x[1] + "."); }).join("\n") + "\n";
+}
+function templateName(){
+  var d = new Date(), two = function(n){ return (n < 10 ? "0" : "") + n; };
+  return TEMPLATE_LABEL + " - " + templateWhat() + " - " + d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + ".pptx";
+}
+var COPILOT = "{{COPILOT}}";   /* the official Microsoft Copilot icon, as downloaded from Microsoft. Never redraw or recolor it */
+var CP = '<img class="cp" alt="" src="' + COPILOT + '">';
+var THUMB = {1:"{{THUMB1}}",4:"{{THUMB4}}",5:"{{THUMB5}}",10:"{{THUMB10}}",11:"{{THUMB11}}"};
+var STEPS = ["Job","Details","Prompt"];
+var state = { step:1, max:1, tier:"unsure", job:null, answers:{}, saved:{}, speed:"fast", route:"chat", test:false, from:2 };   /* from: the screen More options was opened on (2 or 3) */
+try { state.test = localStorage.getItem("ph.test") === "1" || /[?&]test\b/.test(location.href); } catch(e){}
+try { var saved = localStorage.getItem("ph.tier"); if (saved === "premium" || saved === "basic" || saved === "unsure") state.tier = saved; } catch(e){}
+
+var STYLE_DEF = { name:"", role:"", tone:"balanced", length:"balanced", shape:"mixed", level:"familiar", push:"once", end:"none" };
+state.style = {}; for (var sk in STYLE_DEF) state.style[sk] = STYLE_DEF[sk];
+try { var ss = JSON.parse(localStorage.getItem("ph.style") || "{}"); for (var k2 in STYLE_DEF) if (typeof ss[k2] === "string") state.style[k2] = ss[k2]; } catch(e){}
+
+function $(id){ return document.getElementById(id); }
+function say(text){   /* for a screen reader: what just happened, or what the chosen option does */
+  var box = $("say"); if (!box) return;
+  box.textContent = ""; setTimeout(function(){ box.textContent = text; }, 50);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function ico(n){ return '<svg class="i"><use href="#i-'+n+'"/></svg>'; }
+function A(k){ var v = state.answers[k]; return (!v || !String(v).trim()) ? "[not given: ask me]" : String(v).trim(); }
+/* the licence: "premium", "basic", or "unsure" (the person does not know; the prompt then works on either) */
+function prem(){ return state.tier === "premium"; }
+function basic(){ return state.tier === "basic"; }
+function route(){ return prem() && state.test ? state.route : "chat"; }
+function fast(){ return state.speed === "fast"; }
+
+/* =====================================================================
+   PROMPT BUILDING BLOCKS
+   Every tap in the app picks a VARIANT of the prompt: the job, the licence, the purpose, the length, the style.
+   Only the text for the chosen variant goes into the prompt.
+   The SUB-VARIANTS of the deliverable are not asked in the app. They travel inside the prompt as scripted
+   questions (the "qs" lists below): Copilot asks them word for word, and each answer says what it changes.
+   ===================================================================== */
+/* More options: the preferences, what each one shows, and the line it adds to a prompt */
+var PREFS = [
+  { k:"tone", l:"How should Copilot give criticism?", o:[
+    ["gentle","Gentle","Says problems kindly","Be encouraging. Start with what works, then what to improve."],
+    ["balanced","Balanced","Good points and problems equally",""],
+    ["blunt","Direct","Says problems plainly","Be blunt. Say what is wrong first. No praise."]]},
+  { k:"length", l:"How long should Copilot's answers be?", o:[
+    ["short","Short","The answer in a few lines","Keep replies short: the answer first, then at most 5 lines."],
+    ["balanced","Medium","Copilot's usual length",""],
+    ["thorough","Detailed","Adds reasons and fixes","Be thorough: give your reasoning and how to fix each point."]]},
+  { k:"shape", l:"What form should Copilot's answers have?", o:[
+    ["mixed","Mixed","Copilot chooses the form",""],
+    ["bullets","Bullets","Short lines, easy to read","Answer in short bullets, not paragraphs."],
+    ["table","Table","Rows and columns","Use a table whenever you compare or list things."],
+    ["prose","Sentences","Short paragraphs","Answer in short paragraphs, not bullets."]]},
+  { k:"level", l:"How much should Copilot explain?", o:[
+    ["new","A lot","Explains every term","Explain every technical term the first time you use it."],
+    ["familiar","Some","Explains only unusual points",""],
+    ["expert","Very little","Skips the basics","Skip the basics and use technical terms freely."]]},
+  { k:"push", l:"What if Copilot disagrees with you?", o:[
+    ["do","Do it my way","Does it your way and says nothing","If you disagree with my approach, do it my way without comment."],
+    ["once","Tell me once","Disagrees once, then does it your way",""],
+    ["hard","Argue","Explains its reasons first","If you think I am wrong, argue your case before you do it my way."]]},
+  { k:"end", l:"How should Copilot's answers end?", o:[
+    ["none","Nothing extra","Stops when the answer is given",""],
+    ["next","Next steps","A numbered list of actions","End every answer, but never a Step 2 question, with numbered next steps."],
+    ["ask","A question","One question that improves the work","End every answer, but never a Step 2 question, with the ONE question that would most improve your work."]]}
+];
+function prefOpt(q){ for (var i=0;i<q.o.length;i++) if (q.o[i][0] === state.style[q.k]) return q.o[i]; return q.o[0]; }
+function styleLines(){ return PREFS.map(function(q){ return prefOpt(q)[3]; }).filter(Boolean); }
+function styleCount(){ return styleLines().length + (state.style.name.trim() ? 1 : 0) + (state.style.role.trim() ? 1 : 0) + (fast() ? 0 : 1); }
+function about(){
+  var st = state.style, me = (st.name.trim() ? " My name is " + st.name.trim() + "." : "") + (st.role.trim() ? " My role: " + st.role.trim() + "." : "");
+  var lines = styleLines();
+  return "## About me\nI work at Doosan Bobcat." + me + " " + (prem()
+    ? "I use Microsoft 365 Copilot (Premium) with my work account."
+    : basic() ? "I use Copilot Chat (Basic) with my work account."
+    : "I use Microsoft Copilot with my work account. I do not know which licence I have.") + "\n" +
+    (lines.length ? "\n## How to work with me\nThese shape how you write to me. They never change the steps, the Step 2 questions or the slide rules.\n" +
+      lines.map(function(x){ return "- " + x; }).join("\n") + "\n" : "");
+}
+function rows(list){ return list.map(function(r){ return "- " + r[0] + ": " + A(r[1]); }).join("\n") + "\n"; }
+/* the order of the chat, spelled out turn by turn: a weaker model otherwise builds at once or asks everything in one message */
+function order(verb){
+  return "## How this chat goes\n" +
+    "Follow the steps in order. Never " + verb + " before I have answered the Step 2 questions.\n" +
+    "- Your first message: what Step 1 asks for, then the first question of Step 2. Nothing else.\n" +
+    "- After that: ONE question per message. Wait for my reply each time.\n" +
+    "- Write to me in short sentences and simple words. No idioms.\n";
+}
+function gather(key, also){
+  var guard = "If the " + key + " above is not given, ask me for it in one line and wait.\n";
+  var tpl = (route() === "ppt" ? "The slides in this file are a design, not a source: the text in [square brackets] is instructions, not facts."
+                               : "If the template is not attached, ask me for it first. The attached template is a design, not a source: its text in [square brackets] is instructions, not facts.") + " Never list or use them.\n";
+  var search = "search my work content for the " + key + ": my emails, Teams chats, meeting recaps and files in OneDrive and SharePoint. Favor the last 90 days. " + (also || "") + "Also read any file I attached.\n";
+  var found = "Show me what you found in at most 8 lines, each with its source. Then one line on what is missing. If you found nothing, say so in one line and go on.\n";
+  if (prem()) return "## Step 1: Find the facts yourself\n" + guard + "Then, before you ask me anything else, " + search + tpl + found;
+  if (basic()) return "## Step 1: Read what I gave you\n" + guard +
+    "Use only what I attach or paste in this chat. Read all of it first.\n" + tpl +
+    "Show me what you found in at most 8 lines, each with its file and page. Then one line on what is missing. If I gave you nothing to read, say so in one line and go on.\n";
+  return "## Step 1: Find the facts\n" + guard +
+    "Can you search my work emails and files?\n" +
+    "- If you can: " + search +
+    "- If you cannot: say \"I can only see this chat\" in one line. Use only what I attach or paste here. Never pretend you searched.\n" + tpl + found;
+}
+/* Step 2: the sub-variants. Each question is [question, ["answer -> what the answer changes", ...], true when "you decide" makes no sense].
+   ask() puts only the answers in the prompt, so Copilot can copy the questions word for word with nothing to hide.
+   changes() lists what each answer changes ("1a: ..."), and goes into Step 3 where the work is done. */
+function seen(x){ return x.split(" -> ")[0]; }
+function changes(qs){
+  var out = [];
+  qs.forEach(function(q, i){ q[1].forEach(function(x, k){ var p = x.split(" -> "); if (p[1]) out.push("- " + (i + 1) + "abc".charAt(k) + ": " + p[1]); }); });
+  return out.join("\n") + "\n";
+}
+function ask(qs, thing, cover){
+  var j = job(), missing = j && j.qs.some(function(q){ return q.t !== "pick" && !String(state.answers[q.k] || "").trim(); });
+  var s = "## Step 2: Ask me\n" +
+    "Ask me these " + qs.length + " questions word for word, ONE per message. I reply with a letter or in my own words.\n" +
+    "- If I pick \"you decide\" or reply \"skip\", choose for me and tell me which in one line.\n";
+  if (missing) s += "- Before Question 1, ask me for each answer above marked \"[not given: ask me]\" that you still need, ONE per message.\n";
+  qs.forEach(function(q, i){
+    var o = q[1].map(seen); if (!q[2]) o.push("Not sure: you decide");
+    s += "\nQuestion " + (i + 1) + ": " + q[0] + "\n" + o.map(function(x, k){ return "abcd".charAt(k) + ") " + x; }).join("\n") + "\n";
+  });
+  if (!cover) return s + "\nAfter my last answer, go straight to Step 3.\n";
+  if (fast()) return s + "\nAfter my last answer, tell me in at most 3 lines what you will build. Then go straight to Step 3.\n";
+  return s + "\nThen ask up to 7 more questions of your own in the same style: ONE per message, one short line, 2 or 3 answers marked a, b, c, then \"Not sure: you decide\".\n" +
+    "- Ask only what the " + thing + " still needs: " + cover + "\n" +
+    "- Never ask what you already know. Never offer a number, name or date that you made up.\n" +
+    "- Then show me the slide plan: one headline per slide, nothing else. WAIT until I say \"go\".\n";
+}
+var PATTERNS = "Cover, Section, Statement, Three Points, Scorecard, Compare Options, Steps, Cost and Return, Chart, Next Steps";
+var GUIDE_PATTERNS = "Cover, Steps, Annotated Picture, Compare Options, Key Step";   /* a guide uses only these */
+function look(guide, page){
+  var where = route() === "ppt" ? "The presentation open in PowerPoint right now" : "The attached template";
+  return "## The look\n" + where + " IS the Doosan Bobcat style. Build on it. Never design a new look.\n" +
+  (page ? "- Its one slide is on the layout One Page. Never draw your own boxes.\n- Fill every text box. If your content does not fit, cut words.\n"
+        : "- Its layouts: " + (guide ? GUIDE_PATTERNS : PATTERNS) + ".\n" +
+  "- To add a slide, copy a slide of the same kind in the file, or add its layout and type into its boxes. Never draw your own boxes on a blank slide.\n" +
+  "- Fill every text box. " + (guide ? "Key Step takes exactly four commands." : "Three Points takes two or three points.") + " If your content does not fit, regroup it.\n") +
+  "- Edit each table on its slide and keep its formatting. Add or delete rows to fit the facts. Never leave a row empty.\n" +
+  "- Keep the slide master, fonts, sizes, spacing, footer and both logos exactly as they are. Never redraw, recolor or move a logo.\n" +
+  "- Use only the colors the template uses. Amber only for a number that is not done yet or at risk.\n" +
+  "- No clip art, icons, stock or generated images, shadows or animations. Use only pictures I give you.\n";
+}
+function words(guide, page){
+  return "## The words\n" +
+  (page ? "- The headline says the whole message as a full sentence of at most 14 words. Someone who reads only the headline knows what we need.\n"
+        : "- One slide, one point. The headline says that point as a full sentence of at most 10 words. Someone who reads only the headlines gets the whole story.\n") +
+  "- Text never runs outside its box. A bullet is at most 8 words. No sub-bullets. If it does not fit, cut words; never shrink the text.\n" +
+  "- Plain words a new hire understands. A number beats an adjective. Say it once.\n" +
+  (guide ? "- Steps are short commands that start with a verb (\"Open the file\"). Use the reader's own names for things, and the same name every time.\n"
+         : "- Never write: leverage, synergy, robust, seamless, unlock, empower, best-in-class. No emoji or exclamation marks.\n");
+}
+function factRules(guide){
+  return "## The facts\n" +
+  "- Use only facts from " + (prem() ? "the sources you found" : basic() ? "my files" : "what you found in Step 1") + " and my answers. Never invent a name, number, date or quote. Where a fact is missing, write [ADD: what is missing].\n" +
+  (guide ? "" : "- A slide with a number names its source in the small grey line at the bottom: the document and page, the email and its date, or \"Author input\" for my own numbers.\n") +
+  "- Show each number exactly as its source prints it. If two sources disagree, show both and tell me.\n";
+}
+var FILL = "The slides below are already in the template, in this order. In each box, replace the text in [square brackets] with real words: the brackets say what belongs there.\n";
+function buildHead(thing){
+  var r = route(), name = "Name the file after its subject and end the name with \"- v1\".";
+  if (r === "ppt") return "## Step 3: Build the " + thing + " in this file\nBuild it here, in the open presentation, slide by slide.\n";
+  if (r === "cowork") return "## Step 3: Build the " + thing + "\nWork on your own until the " + thing + " is finished. Build it by editing a copy of the attached template and save it to my OneDrive. " + name + "\n";
+  return "## Step 3: Build the " + thing + " as a PowerPoint file\nCreate a real .pptx by opening the attached template and editing a copy of it. " + name + "\n" +
+    (prem() ? "If you cannot open and edit the attached template itself, stop and tell me in one line. Do not build a new file from scratch.\n"
+            : "If you cannot edit the attached template itself, do NOT build a new file. Tell me in ONE line, then give me every slide as text: the layout name, the headline, the words for each placeholder and the speaker notes.\n");
+}
+function output(){ return route() === "ppt" ? "one line saying the slides are finished" : "the PowerPoint file"; }
+function handover(thing, extra, page){
+  return "## Before you hand it over\n" +
+  "Check every slide once and fix what fails: a headline of at most " + (page ? 14 : 10) + " words; no text box empty; nothing cut off or overlapping; no text in [square brackets] left, on a slide or in its notes, except [ADD]; logos untouched.\n" +
+  "Then give me: " + thing + "; the sources you used; everything marked [ADD]; what you decided for me" + (extra || "") + ".\n" +
+  "\n## Start now\nBegin with Step 1. Do not build anything yet.\n";
+}
+
+/* =====================================================================
+   JOBS
+   ===================================================================== */
+/* each purpose: the two questions that pick its sub-variant. Its slide story is in src/variants.json, with its template */
+var KINDS = {
+  "A recommendation": {
+    qs:[
+    ["What does the audience think about your idea today?", [
+      "They have not heard the idea -> Add a Statement slide on the problem, before the recommendation.",
+      "They know the idea and have doubts -> Add a Three Points slide: their three biggest doubts, each with its answer.",
+      "They mostly agree -> Give Steps and Next Steps the most room."]],
+    ["What should the audience compare your recommendation with?", [
+      "Two other options -> Compare Options shows all three.",
+      "Doing nothing -> Compare Options shows the recommendation against doing nothing.",
+      "Nothing. I show only one option -> Drop Compare Options."]]] },
+  "Findings from analysis": {
+    qs:[
+    ["What should happen after the audience has seen the findings?", [
+      "A decision -> End with Next Steps: the decision and the next steps.",
+      "A discussion -> End with a Statement slide: the one question to discuss. No Next Steps slide.",
+      "Nothing. The findings are for information -> End with Three Points: what the findings mean. No Next Steps slide."]],
+    ["How much detail should the slides show?", [
+      "Only the main numbers -> Keep one Scorecard slide. The rest goes in the speaker notes.",
+      "The numbers and how we calculated them -> In the notes of the Scorecard slide, say how each number was calculated.",
+      "A comparison of segments or markets -> Put Compare Options straight after the main finding."]]] },
+  "An update": {
+    qs:[
+    ["Is the work going as planned?", [
+      "Yes, as planned -> Start with progress. One slide on risks at most.",
+      "Partly late -> Show what is late in amber on the Scorecard. The next slide says how we recover the time.",
+      "No, there are serious problems -> Start with the problem in one sentence, then what we need to fix the problem."]],
+    ["What do you need from the audience?", [
+      "Nothing. The update is for information -> Drop Next Steps. End with the Steps slide.",
+      "A decision -> Next Steps names the decision and its date.",
+      "Help or resources -> Next Steps names what we need, from whom and by when."]]] },
+  "A business case": {
+    also:"Look for cost estimates, quotes and earlier requests. ",
+    qs:[
+    ["What do you ask for?", [
+      "Money -> Cost and Return shows the money by year. Delete its row \"People we add\".",
+      "People -> Cost and Return shows the people by year and what they cost.",
+      "Money and people -> Cost and Return shows both."]],
+    ["What should the audience compare your request with?", [
+      "Doing nothing -> Compare Options shows the request against doing nothing.",
+      "A smaller version of the request -> Compare Options shows the request, the smaller version and doing nothing.",
+      "Nothing. I show only the request -> Drop Compare Options."]]] },
+  "A market view": {
+    also:"Look for market reports, competitor news and dealer feedback. ",
+    qs:[
+    ["What is the market view about?", [
+      "The whole market -> Compare Options shows us and the two largest competitors.",
+      "One competitor -> Compare Options shows us against that competitor only. Every slide is about that competitor.",
+      "One region or customer group -> Every number is for that region or group. Name the region or group in the cover subtitle."]],
+    ["What should happen after the audience has seen the market view?", [
+      "A decision -> Next Steps names the decision and its date.",
+      "A discussion -> End with a Statement slide: the one question to discuss. No Next Steps slide.",
+      "Nothing. The market view is for information -> Next Steps names what we watch and who watches it."]]] },
+  "A business review": {
+    also:"Look for the workbook or report with the plan and the actual numbers, and for the last review. ",
+    qs:[
+    ["How do the results compare with the plan?", [
+      "As planned or better -> Say what worked and whether it will last.",
+      "Mixed -> Show what is behind in amber on the Scorecard. The reasons slide explains only what is behind.",
+      "Behind the plan -> Start with the gap in one sentence. Then say how we close the gap: on the Steps slide, or in Next Steps if the file has no Steps slide."]],
+    ["What do you need from the audience?", [
+      "Nothing. The review is for information -> Drop Next Steps.",
+      "A decision -> Next Steps names the decision and its date.",
+      "Help or resources -> Next Steps names what we need, from whom and by when."]]] },
+  "A plan": {
+    qs:[
+    ["How final is the plan?", [
+      "A first idea that can still change -> Write \"Draft\" in the cover subtitle. End with Three Points: where we want feedback.",
+      "Complete and waiting for approval -> End with Next Steps: the approval we need.",
+      "Approved and ready to start -> Drop Compare Options. Give Steps the most room."]],
+    ["What will worry the audience most?", [
+      "The cost -> Put the slide on the cost straight after the goal. If the file has none, add a Statement slide there: what the plan costs and what it returns.",
+      "The timing -> Put the Steps slide straight after the goal.",
+      "The risks -> Put the risks slide straight after the goal."]]] }
+};
+var REMEMBER = ["What is the ONE thing the audience must remember?", ["I will type it", "Write it from my answers and the facts you found. I will correct it"], true];
+var FT = { pptx:["PowerPoint","{{FT_PPTX}}"], docx:["Word","{{FT_DOCX}}"], xlsx:["Excel","{{FT_XLSX}}"], pdf:["PDF","{{FT_PDF}}"], photo:["Picture","{{FT_PHOTO}}"], email:["Email","{{FT_EMAIL}}"] };
+   /* Microsoft's own file-type icons, unchanged. Shown beside a line of "Have these ready" to say which kinds of file fit */
+var HAVE = {   /* "Have these ready", per job and licence: [the line, the kinds of file that fit it] */
+  deck:{ premium:[["Nothing is required: Copilot finds your files"],["Optional: a file Copilot must use",["pptx","docx","xlsx","pdf"]]],
+         basic:[["Your notes, reports or old slides",["docx","pdf","pptx","xlsx"]],["Copilot Chat accepts about 3 files: the template and 2 of yours"]],
+         unsure:[["Any notes, reports or old slides",["docx","pdf","pptx","xlsx"]],["Attach at most 2 of your own files"]] },
+  swi:{  premium:[["Screenshots or photos of the task",["photo"]],["Optional: an old guide Copilot can use",["docx","pdf","pptx"]]],
+         basic:[["Screenshots or photos of the task",["photo"]],["Copilot Chat accepts about 3 files: the template and 2 of yours"]],
+         unsure:[["Screenshots or photos of the task",["photo"]],["Attach at most 2 of your own files"]] },
+  test:{ premium:[["Your plan, slides or draft email",["docx","pptx","email"]],["Copilot also compares your plan with your emails and meetings"]],
+         basic:[["Your plan, slides or draft email",["docx","pptx","email"]],["The numbers your plan uses",["xlsx"]]],
+         unsure:[["Your plan, slides or draft email",["docx","pptx","email"]],["The numbers your plan uses",["xlsx"]]] }
+};
+
+var NUMBERS = ["The workbook or report with your numbers",["xlsx","pdf","pptx"]];
+var HAVE_KIND = {   /* a purpose with its own list: a business review is built on numbers the person must hand over */
+  "A business review":{ premium:[NUMBERS,["Copilot finds the rest in your files"]], basic:[NUMBERS,HAVE.deck.basic[1]], unsure:[NUMBERS,HAVE.deck.unsure[1]] }
+};
+function haveList(j){
+  var list = (j.id === "deck" && HAVE_KIND[state.answers.kind] || HAVE[j.id])[state.tier];
+  return list.map(function(x){ return '<li>'+ico("file")+'<span>'+x[0]+'</span>'+
+      (x[1] ? '<span class="ft">'+x[1].map(function(k){ return '<img alt="'+FT[k][0]+'" title="'+FT[k][0]+'" src="'+FT[k][1]+'">'; }).join("")+'</span>' : '')+'</li>'; }).join("");
+}
+var JOBS = [
+{ id:"deck", title:"Presentation", template:true,
+  blurb:"Slides in the company style. One clear point on each slide.",
+  chips:["Company PowerPoint style","Speaker notes included"], thumbs:[1,4,5],
+  qs:[
+    {k:"topic",t:"text",l:"What is your presentation about?",e:"Growth options for the dealer network"},
+    {k:"audience",t:"text",l:"Who will be in the audience?",e:"The leadership team, about 8 people"},
+    {k:"goal",t:"text",l:"What should the audience do after the presentation?",e:"Approve funding for one option"},
+    /* the purpose in two small steps (decision 72): first one of two, then one of three or four. "aim" only chooses which kinds are shown; it is not in the prompt */
+    {k:"aim",t:"pick",l:"What is the main purpose of your presentation?",d:"decide",o:[["Get a decision","decide"],["Inform","report"]],lead:"kind"},   /* its line shows what the kind under it does */
+    {k:"kind",t:"pick",sub:true,l:"Which kind of presentation is closest?",d:"A recommendation",   /* no heading of its own: it is the second row of the purpose question; l is its name for a screen reader */
+      groups:{decide:["A recommendation","A business case","A plan"], report:["Findings from analysis","A market view","An update","A business review"]},
+      o:[["Recommend","A recommendation"],["Business case","A business case"],["Present a plan","A plan"],
+         ["Share findings","Findings from analysis"],["Market view","A market view"],["Give an update","An update"],["Business review","A business review"]],
+      h:{"A recommendation":"You want a decision.","A business case":"You ask for resources.","A plan":"You lay out the plan.","Findings from analysis":"You share findings.",
+         "A market view":"You show the market.","An update":"You report progress.","A business review":"You report results."}},
+    {k:"live",t:"pick",l:"How long is your presentation?",d:"15 minutes",o:[["One page","One page"],["5 minutes","5 minutes"],["15 minutes","15 minutes"],["30 minutes","30 minutes"],["Read only","It is read, not presented"]],
+      h:{"One page":"One slide for a leader to read.","5 minutes":"About 4 slides.","15 minutes":"About 6 slides.","30 minutes":"About 10 slides.","It is read, not presented":"Not presented: about 6 slides."}}
+  ],
+  build:function(){
+    var kind = KINDS[state.answers.kind] || KINDS[Object.keys(KINDS)[0]];
+    var read = state.answers.live === "It is read, not presented", page = state.answers.live === "One page";
+    var qs = kind.qs.concat([REMEMBER]);
+    return "# Job: Build a Doosan Bobcat presentation\n\n" + about() +
+    "\n" + order("build") +
+    "\n## The presentation\n" + rows([["Topic","topic"],["Audience","audience"],["What I want the audience to do afterwards","goal"],["Purpose","kind"],["Length","live"]]) +
+    "\n" + gather("topic", kind.also) +
+    "\n" + ask(qs, "presentation", "the 3 strongest facts or numbers; the objection the audience will raise; who does what by when.") +
+    "\n" + buildHead("presentation") +
+    (page ?   /* the one-page summary (decision 71): one slide, no cover, and the whole story on it */
+    "The whole presentation is ONE slide that a leader reads in two minutes. Never add a slide.\n" +
+    "The slide below is already in the template. In each box, replace the text in [square brackets] with real words: the brackets say what belongs there.\n" +
+    story() +
+    "Keep the label of each block. A block holds at most 3 short lines.\n" +
+    "Then change the words of the page as my Step 2 answers say (1a = Question 1, answer a). Where an answer names a slide, apply the answer to the block that fits. Never show me this list.\n" + changes(qs) +
+    "In the speaker notes, write the detail behind the page: 3 or 4 plain sentences.\n"
+    :
+    "Keep every slide sparse: add nothing and leave empty space empty.\n" +
+    FILL + "- Cover: a title of 2 to 5 words, a one-line subtitle, \"Prepared for\" and the audience, and why the presentation exists in one sentence.\n" +
+    story() +
+    "Then change the story as my Step 2 answers say (1a = Question 1, answer a). Never show me this list.\n" + changes(qs) +
+    "Drop a slide only when it has no facts behind it." + (read ? " Nobody presents the slides, so each slide must make sense on its own." : "") + "\n" +
+    "In each slide's speaker notes, write " + (read ? "the detail behind the slide" : "what I say") + ": 3 or 4 plain sentences.\n") +
+    "\n" + look(false, page) + "\n" + words(false, page) + "\n" + factRules(false) + "\n" +
+    handover(output(), "; and the 3 questions the audience is most likely to ask, each with a short answer", page);
+  } },
+
+{ id:"swi", title:"Step-by-Step Guide", template:true,
+  blurb:"A guide with pictures for a process or a tool. The hardest step gets its own slide.",
+  chips:["Company PowerPoint style","Numbered markers"], thumbs:[10,11],
+  qs:[
+    {k:"subject",t:"text",l:"Which process or tool is the guide for?",e:"Submitting a budget request"},
+    {k:"users",t:"pick",l:"Who will use the guide?",o:[["My team","My own team"],["New hires","New hires"],["Other teams","Other departments"],["Dealers","Dealers or partners"]],
+      h:{"My own team":"Readers who know your terms.","New hires":"Readers who know nothing yet.","Other departments":"Readers who do not know your team's words.","Dealers or partners":"Readers outside Doosan Bobcat."}},
+    {k:"critical",t:"text",l:"Which step causes the most mistakes?",e:"Choosing the cost center"},
+    {k:"pics",t:"pick",l:"Do you have screenshots or photos to attach?",o:[["Yes, I have them","Yes, I am attaching them"],["Not yet","Not yet; leave the picture placeholders empty"]],
+      h:{"Yes, I am attaching them":"Copilot places the pictures.","Not yet; leave the picture placeholders empty":"Copilot leaves empty places."}}
+  ],
+  build:function(){
+    var qs = [
+      ["What kind of task is the guide for?", [
+        "A task in a software tool -> One Annotated Picture slide per screen. Name each button exactly as the screen shows it.",
+        "A process with several people -> On the Steps slide, each step starts with who does it.",
+        "A task done by hand -> One Annotated Picture slide per part or position."]],
+      ["How will the reader use the guide?", [
+        "While doing the task -> The shortest commands possible: one action per line.",
+        "To learn the task once -> In the speaker notes, say why each step matters.",
+        "To find one step later -> Every headline names its step, so each slide makes sense alone."]],
+      ["What are the steps of the task, in order?", ["I will type them now", "Use " + (basic() ? "the files I attached" : "what you found in Step 1") + ". Show me the list and I will correct it"], true]];
+    return "# Job: Build a Doosan Bobcat step-by-step guide\n\n" + about() +
+    "\n" + order("build") +
+    "\n## The guide\n" + rows([["Process or tool","subject"],["Who will use the guide","users"],["The step that causes the most mistakes","critical"],["Pictures","pics"]]) +
+    "\n" + gather("process or tool", "Look for existing procedures, checklists and training material. ") +
+    "\n" + ask(qs, "guide", "where the task starts and ends; what goes wrong most often; how the reader knows the task worked.") +
+    "\n" + buildHead("guide") +
+    "The reader does the task and does not study it. The pictures explain the task; the words only point at the pictures. 4 to 6 slides.\n" +
+    FILL + "- Cover: the task as the title, who the guide is for as the subtitle, and what the reader can do afterwards in one sentence.\n" +
+    story() +
+    "Then change the slides as my Step 2 answers say (1a = Question 1, answer a). Never show me this list.\n" + changes(qs) +
+    "- If a picture is missing, leave its placeholder empty and name the picture I should add. Never draw or invent one.\n" +
+    "- A numbered circle sits BESIDE what it points to, never on top of it. Move the circles that are on the slide.\n" +
+    "In each slide's speaker notes, write one line on what the reader does on that slide.\n" +
+    "\n" + look(true) + "\n" +
+    words(true) +
+    "\n" + factRules(true) + "\n" +
+    handover(output(), "; and the list of pictures I still need to add");
+  } },
+
+{ id:"test", title:"Test My Plan", template:false,
+  blurb:"Copilot acts as your strictest reviewer, then helps you fix the weak points.",
+  chips:["No template needed","Practice round"],
+  qs:[
+    {k:"plan",t:"text",l:"Which plan or document should Copilot test?",e:"My pricing proposal"},
+    {k:"who",t:"text",l:"Who must approve your plan?",e:"The CFO and the head of sales"},
+    {k:"want",t:"text",l:"What decision do you need?",e:"$1.2M for a three-month pilot"},
+    {k:"tough",t:"pick",l:"How strict should Copilot's review be?",d:"Strict but fair",o:[["Light","Light: a first check"],["Strict","Strict but fair"],["Very strict","Very strict: the approvers look for a reason to say no"]],
+      h:{"Light: a first check":"A first check for clear problems.","Strict but fair":"What a careful reviewer would ask.","Very strict: the approvers look for a reason to say no":"Looks for reasons to say no."}}
+  ],
+  build:function(){
+    var missing = "If the plan itself is missing, ask me for it in one line and wait.";
+    var search = "search my work content for the plan's topic: emails, Teams chats, meeting recaps and files in OneDrive and SharePoint. Look for earlier decisions, objections people already raised, and numbers that do not match mine. List what you found in at most 8 lines, each item with its source and date.\n";
+    var check = prem()
+      ? "## Step 1: Check my plan against the record\nRead what I attached or pasted under \"My plan\". " + missing + " Then " + search
+      : basic() ? "## Step 1: Read my plan\nUse only what I attach or paste in this chat. Read all of it. " + missing + " Then tell me in one line what you read.\n"
+      : "## Step 1: Read my plan\nRead what I attached or pasted under \"My plan\". " + missing + "\nCan you search my work emails and files?\n- If you can: " + search +
+        "- If you cannot: say \"I can only see this chat\" in one line and use only what I gave you. Never pretend you searched.\n";
+    var qs = [
+      ["How finished is your plan?", [
+        "A first idea -> Judge the idea, not the wording. For part 5, give an outline of 5 lines.",
+        "A draft -> Review every part.",
+        "Final. I present the plan soon -> Keep parts 2 and 4 short. Put the most work into part 3."]],
+      ["What worries you most about your plan?", [
+        "The numbers -> Check every number and its source first.",
+        "The risks -> Look hardest at what could go wrong and what the plan does about it.",
+        "How the approvers will react -> Look hardest at what each approver gains or loses."]]];
+    return "# Job: Review my plan as the approvers would\n\n" + about() +
+    "\n" + order("review") +
+    "\n## The plan\n" + rows([["The plan or document to test","plan"],["Who has to approve it","who"],["The decision I need","want"],["How strict the review should be","tough"]]) +
+    "\n## Your role\nYou are the approvers named above. You have seen plans like mine fail, and you approve only what survives your questions. Be specific and direct. Do not flatter me.\n" +
+    "\n" + check +
+    "\n" + ask(qs) +
+    "\n## Step 3: Give me your review\n" +
+    "First apply my Step 2 answers (1a = Question 1, answer a). Never show me this list.\n" + changes(qs) +
+    "Then give me these five parts:\n" +
+    "1. **Verdict** in one sentence: would you approve my plan today, and why or why not?\n" +
+    "2. **The 5 weakest points**, worst first, as a table: Weak point | Why it matters to the approvers | What the evidence shows | How to fix it. If the evidence supports my biggest worry, put it first; if not, say so in one line.\n" +
+    "3. **The 7 hardest questions** the approvers will ask me. Under each question, a strong answer in 2 sentences. Where I do not have the fact yet, write [ADD: what I need to find out].\n" +
+    "4. **What is missing:** numbers without a source, steps without an owner or a date, risks without a plan, costs left out.\n" +
+    "5. **A tighter version** of my plan on one page: the ask in one sentence, three reasons, the cost, the risk and what we do about it, and the decision I need.\n" +
+    "\n## Step 4: Practice round\nEnd by asking me: \"Ready to practice?\" If I say yes, play the approvers. Ask ONE hard question per message, in one short line of at most 15 words that names its subject. Wait for my answer, score my answer from 1 to 5 and show me a stronger one in 2 sentences. Stop after 5 questions and tell me the two things to fix first.\n" +
+    "\n## Rules\n- Use only facts from my material" + (basic() ? "" : " and the sources you listed") + ". Never invent a number, name or date.\n- Quote my numbers exactly as I wrote them. If two numbers disagree, show both and say where each comes from.\n- Plain words. Short sentences. No filler and no buzzwords.\n- Begin with Step 1 now. Do not review anything yet.\n" +
+    "\n## My plan\n(Attached, or pasted below this line.)\n";
+  } }
+];
+function job(){ for (var i=0;i<JOBS.length;i++) if (JOBS[i].id === state.job) return JOBS[i]; return null; }
+
+/* =====================================================================
+   RUN STEPS (what the person does with the prompt)
+   ===================================================================== */
+var GPT_TOP = "GPT-6.1 Sol";   /* the GPT that matches Claude Opus; check the picker on the work PC and update */
+var MODEL = {
+  premium:"Choose <b>Claude Opus</b> from the list. If it is not there: <b>" + GPT_TOP + "</b> or <b>Think deeper</b>.",
+  basic:"If Copilot shows a list of modes, choose <b>Think deeper</b>."
+};
+var OPEN = "Open " + CP + "<b>Microsoft Copilot</b> on your desktop. Click <b>New chat</b>.";
+function sim(inner, need){ return '<figure class="sim"><div class="sim-box">'+inner+'</div><figcaption>Illustration. Yours may look different.</figcaption></figure>'; }
+function simPicker(){
+  var rows = prem() ? ["Auto",GPT_TOP,"Claude Opus"] : ["Auto","Quick response","Think deeper"];
+  return sim('<div class="sim-menu">'+rows.map(function(x,i){ return i === rows.length-1 ? '<div class="on">'+x+ico("check")+'</div>' : '<div>'+x+'</div>'; }).join("")+'</div>',
+    "");
+}
+function simAttach(file){
+  return sim('<span class="sim-file">'+ico("file")+file+'</span><div class="sim-bar"><i class="sim-plus">+</i>Message Copilot</div>',
+    "the + button, file attached.");
+}
+var COPY = '<button class="btn pri big" id="copy" type="button">'+ico("copy")+'<span>Copy prompt</span></button>';
+var CHAT = "Copilot chat";   /* the words every step uses for the place where the template and the prompt go */
+var TPL  = '<button class="btn pri" id="tpl" type="button">'+ico("down")+'<span>Download template</span></button>';
+var NEED = '<b class="need" id="need">Required.</b> ';   /* the first word of the step; becomes a green "Done." when the template is downloaded */
+/* the drawing of the Copilot chat on the last screen. at = the step numbers of attach, paste and send; file = the name on the attached file */
+function whereArt(at, file, what){
+  var arrow = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M6 1v16M2 13l4 5 4-5"/></svg>';
+  function call(n, title, sub, cls){ return '<div class="w-call'+(cls ? " "+cls : "")+'"><span class="t"><i>'+n+'</i><b>'+title+'</b></span><small>'+sub+'</small>'+arrow+'</div>'; }
+  return '<div class="w-win"><div class="w-bar"><img alt="" src="'+COPILOT+'"><b>Microsoft Copilot</b><span>New chat</span></div><div class="w-in">'+
+    call(at.attach, what, "Click + and add the file") + call(at.paste, "The prompt", "Press Ctrl + V", "mid") + call(at.send, "Send", "", "end") +
+    '<div class="w-left"><span class="w-plus">+</span><span class="w-file">'+ico("file")+file+'</span></div><div class="w-msg">Paste here</div><div class="w-send">'+ico("send")+'</div>'+
+    '</div></div><figcaption>Illustration. Yours may look different.</figcaption>';
+}
+/* The card on the last screen: what the prompt tells Copilot, in five plain lines. Every line states something the prompt
+   really says for the chosen variant: change a prompt, and check its lines here. */
+function tells(){
+  var j = job(), p = prem(), b = basic(), out = [];
+  if (j.id === "test"){
+    out.push(p ? "Compare your plan with your emails and files" : b ? "Read only the plan you give" : "Read your plan, and search your files if Copilot can");
+    out.push("Ask you 2 short questions first, one at a time");
+    out.push("Find the 5 weakest points, and how to fix each");
+    out.push("Give the 7 hardest questions, each with an answer");
+    out.push("Practice the hard questions with you");
+  } else {
+    out.push(p ? "Find the facts in your emails and files first" : b ? "Use only the files you attach" : "Find the facts in your files, if Copilot can");
+    out.push(fast() ? "Ask you 3 short questions, one at a time" : "Ask you up to 10 questions, then show the slide plan");
+    var page = j.id === "deck" && state.answers.live === "One page";
+    out.push(page ? "Fill in the ready page of the company template" : "Fill in the ready slides of the company template");
+    out.push(page ? "Put the whole story on one page" : j.id === "deck" ? "Put one clear point on each slide" : "Write short steps, with a place for each picture");
+    out.push("Never invent a fact: mark what is missing");
+  }
+  return out;
+}
+function runSteps(){
+  var j = job(), t = j.template, r = t ? route() : "chat", s = [];
+  var letter = " Reply with a letter, or pick <b>you decide</b>.";
+  var answer = !t ? "Copilot asks 2 questions, then reviews your plan." + letter
+    : fast() ? "Copilot asks 3 questions." + letter : "Copilot asks up to 10 questions. Type <b>go</b> when the slide plan looks right.";
+  var got = r === "ppt" ? " The slides appear in PowerPoint." : r === "cowork" ? " The file is saved to your OneDrive." : " Then you get the PowerPoint file.";
+  if (r === "ppt"){
+    s.push(["Open the template in PowerPoint",NEED + "Download the template, open it and click <b>Enable Editing</b>.",TPL]);
+    s.push(["Open Copilot in PowerPoint","Click the <b>Copilot</b> button on the Home tab."]);
+    s.push(["Choose the best model",MODEL.premium,"",simPicker()]);
+    s.push(["Paste the prompt","Copy the prompt, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> in the Copilot pane.",COPY]);
+    s.push(["Send", answer + got]);
+  } else if (r === "cowork"){
+    s.push(["Open Cowork","Open " + CP + "<b>Microsoft Copilot</b> on your desktop and choose <b>Cowork</b>."]);
+    s.push(["Paste the prompt","Copy the prompt, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> in the message box.",COPY]);
+    s.push(["Attach the template",NEED + "Download the template, then add it with the <b>+</b> button.",TPL,simAttach(TEMPLATE_LABEL)]);
+    s.push(["Send", answer + got]);
+  } else {
+    /* not sure of the licence: no picker step, because the picture of a picker may not match what the person sees */
+    if (!prem() && !basic()) s.push(["Open a new " + CHAT, OPEN + " If you see a list of models, choose <b>Claude Opus</b> or <b>Think deeper</b>."]);
+    else {
+      s.push(["Open a new " + CHAT, OPEN]);
+      s.push([prem() ? "Choose the best model" : "Choose the best mode",MODEL[prem() ? "premium" : "basic"],"",simPicker()]);
+    }
+    /* the template goes in first, so it cannot be forgotten once the prompt is sent */
+    if (t) s.push(["Attach the template to the new " + CHAT, NEED + "Download the template. In the chat, click <b>+</b> and add it" + (prem() ? "." : " and your files."), TPL, "", "attach"]);
+    else s.push(["Attach your plan to the new " + CHAT, "In the chat, click <b>+</b> and add your plan. If you have no file, paste the plan under the prompt.", "", "", "attach"]);
+    s.push(["Paste the prompt into the same " + CHAT, "Copy the prompt. Click the message box of the chat and press <span class=\"keys\"><kbd>Ctrl</kbd> + <kbd>V</kbd></span>.", COPY, "", "paste"]);
+    s.push(["Send", (t ? answer + got : answer) + (t && !fast() ? "" : " If Copilot stops, type <b>continue</b>."), "", "", "send"]);   /* the tip is left out where it would add a line and make the screen scroll */
+  }
+  return s;
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function renderStepper(){
+  var h = "";
+  var at = state.step === 4 ? state.from : state.step;
+  for (var i=1;i<=3;i++){
+    var c = i === at ? "cur" : (i < at || i <= state.max ? "done" : "");
+    h += '<button class="st '+c+'" type="button" data-go="'+i+'"'+(c === "cur" ? ' aria-current="step"' : "")+(i>state.max?" disabled":"")+'><span class="n">'+(c==="done"?'<svg class="i" style="width:12px;height:12px;stroke-width:3"><use href="#i-check"/></svg>':i)+'</span><span class="lbl">'+STEPS[i-1]+'</span></button>';
+    if (i<3) h += '<span class="dash'+(i < at ? " on" : "")+'"></span>';
+  }
+  $("stepper").innerHTML = h;
+}
+function renderJobs(){
+  $("jobs").innerHTML = JOBS.map(function(j,i){
+    var art = j.thumbs
+      ? '<div class="'+(i===0?"fan":"pair")+'">'+j.thumbs.map(function(n){ return '<img alt="" src="'+THUMB[n]+'">'; }).join("")+'</div>'
+      : '<div class="review"><div><span class="q">1</span>Where does the market-size number come from?</div><div><span class="q">2</span>Which options did you reject, and why?</div><div><span class="q">3</span>What if the main assumption is wrong?</div></div>';
+    var txt = '<div class="txt"><h2>'+j.title+'</h2><p>'+j.blurb+'</p><div class="chips">'+j.chips.map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("")+'</div><span class="go">Start'+ico("arrow")+'</span></div>';
+    return '<button type="button" class="job'+(i===0?" hero":"")+(state.job===j.id?" sel":"")+'" data-job="'+j.id+'">'+(i===0 ? txt+art : art+txt)+'</button>';
+  }).join("");
+}
+var SPEED_HINT = { fast:"Fastest", full:"More detail" };   /* kept very short: this line shares one row with a long question in a narrow column */
+var TIER_HINT = { unsure:"Fine. The prompt works on both.", basic:"Copilot uses only what you attach.", premium:"Copilot searches your emails and files." };
+var ROUTE_HINT = { chat:"In a Copilot chat, with the template attached.", ppt:"In PowerPoint's Copilot pane, with the template open.", cowork:"In Cowork. Copilot saves the file to OneDrive." };
+function renderDetails(){
+  var j = job(); if (!j) return;
+  fillDefaults(j);
+  $("qTitle").textContent = j.title;
+  $("s2").querySelector(".lede").textContent = j.template ? "A few words per answer is enough. Copilot asks for the rest." : "A few words per answer is enough.";
+  $("form").innerHTML = j.qs.map(function(q){
+    var v = state.answers[q.k], h;
+    if (q.t === "pick"){
+      var hq = q.lead ? j.qs.filter(function(x){ return x.k === q.lead; })[0] : q;   /* whose line stands beside the heading */
+      h = '<div class="f pick'+(q.lead ? " lead" : "")+(q.sub ? " sub" : "")+'">'+(q.sub ? "" : '<label><span>'+q.l+'</span><span class="eg" id="h_'+hq.k+'">'+((hq.h && hq.h[state.answers[hq.k]]) || "")+'</span></label>')+
+          '<div class="seg" data-ans="'+q.k+'"'+(q.sub ? ' aria-label="'+esc(q.l)+'"' : '')+'>'+segButtons(q, v)+'</div>';
+    } else h = '<div class="f"><label for="q_'+q.k+'"><span>'+q.l+'</span>'+(q.e ? '<span class="eg">For example: '+esc(q.e)+'</span>' : '')+'</label><input id="q_'+q.k+'" data-k="'+q.k+'" type="text" autocomplete="off" maxlength="100" value="'+esc(v||"")+'">';
+    return h + '</div>';
+  }).join("");
+  var side = '<div class="panel"><div class="opt"><div class="opt-h">'+CP+'Which Copilot do you have?</div><div class="seg" data-seg="tier">'+
+    '<button type="button" data-v="unsure">Not sure</button><button type="button" data-v="basic">Basic</button><button type="button" data-v="premium">Premium</button></div><p class="hint" id="tierHint"></p></div>';
+  if (j.template && prem() && state.test) side += '<div class="opt"><div class="opt-h">Where will you paste the prompt? <span class="chip amber">Test mode</span></div><div class="seg" data-seg="route">'+
+    '<button type="button" data-v="chat">Chat</button><button type="button" data-v="ppt">PowerPoint</button><button type="button" data-v="cowork">Cowork</button></div><p class="hint" id="routeHint"></p></div>';
+  side += '</div>';
+  side += '<div class="panel"><h3>Have these ready</h3><ul class="have" id="have">'+haveList(j)+'</ul></div>' + moreCard();
+  $("side").innerHTML = side;
+  var picks = document.querySelectorAll(".seg[data-ans]");
+  for (var pi=0;pi<picks.length;pi++) thumb(picks[pi]);
+  renderSegs();
+}
+function aimOf(kind){ return ["A recommendation","A business case","A plan"].indexOf(kind) >= 0 ? "decide" : "report"; }
+function segButtons(q, v){   /* the buttons of a choice question. A question with groups shows only the group that the purpose ("aim") names */
+  var show = q.groups ? q.groups[state.answers.aim] || q.groups.decide : null;
+  return q.o.filter(function(o){ return !show || show.indexOf(o[1]) >= 0; }).map(function(o){ return '<button type="button" data-v="'+esc(o[1])+'"'+(o[1]===v?' class="on"':'')+'>'+esc(o[0])+'</button>'; }).join("");
+}
+function thumb(seg){
+  var b = seg.querySelectorAll("button"); seg.style.setProperty("--n", b.length); seg.classList.toggle("many", b.length > 3);
+  for (var k=0;k<b.length;k++){
+    var on = b[k].classList.contains("on"); b[k].setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) seg.style.setProperty("--i", k);
+  }
+  seg.setAttribute("role", "group");
+}
+function renderSegs(){
+  var segs = document.querySelectorAll(".seg[data-seg]");
+  for (var i=0;i<segs.length;i++){
+    var key = segs[i].getAttribute("data-seg"), b = segs[i].querySelectorAll("button");
+    for (var k=0;k<b.length;k++) b[k].classList.toggle("on", b[k].getAttribute("data-v") === state[key]);
+    thumb(segs[i]);
+  }
+  if ($("speedHint")){ $("speedHint").textContent = SPEED_HINT[state.speed]; $("speedHint").parentNode.parentNode.classList.toggle("set", !fast()); }
+  if ($("tierHint")) $("tierHint").innerHTML = TIER_HINT[state.tier];
+  if ($("routeHint")) $("routeHint").innerHTML = ROUTE_HINT[state.route];
+}
+/* ----- power user: questionnaire and live example ----- */
+var GAPS = [
+  ["The market size has no source", "The first question will be: where does this number come from?", "Name the report and the page beside it."],
+  ["Only one option is shown", "Leaders want to see the options you rejected, and why.", "Add two alternatives with one line on each."],
+  ["The request is not clear", "The last slide does not say what decision you need.", "End with one sentence: the decision and the date."]
+];
+function exampleReply(){
+  var st = state.style, h = "";
+  h += "<p><b>" + { gentle:"Good start. The logic is correct and the story is easy to follow. Three things will make it stronger.",
+    balanced:"Nearly ready. Fix three problems before the meeting.", blunt:"Not ready. Three problems will get it rejected." }[st.tone] + "</b></p>";
+  var cols = st.length === "short" ? 1 : st.length === "thorough" ? 3 : 2;
+  var gaps = st.level === "expert" ? GAPS.map(function(g, i){ return [["Market size is unsourced","No alternatives are shown","There is no explicit request"][i], g[1], g[2]]; }) : GAPS;
+  if (st.shape === "table"){
+    h += "<table><tr><th>Problem</th>" + (cols > 1 ? "<th>Why it matters</th>" : "") + (cols > 2 ? "<th>Fix</th>" : "") + "</tr>" +
+      gaps.map(function(g){ return "<tr><td>" + g[0] + "</td>" + (cols > 1 ? "<td>" + g[1] + "</td>" : "") + (cols > 2 ? "<td>" + g[2] + "</td>" : "") + "</tr>"; }).join("") + "</table>";
+  } else if (st.shape === "prose"){
+    h += "<p>" + gaps.map(function(g){ return g[0] + "." + (cols > 1 ? " " + g[1] : "") + (cols > 2 ? " " + g[2] : ""); }).join(" ") + "</p>";
+  } else if (st.shape === "bullets"){   /* nothing but bullets: each reason and fix on its own line */
+    h += "<ul>" + gaps.map(function(g){ return "<li>" + g[0] + (cols > 1 ? "<ul><li>" + g[1] + "</li>" + (cols > 2 ? "<li>" + g[2] + "</li>" : "") + "</ul>" : "") + "</li>"; }).join("") + "</ul>";
+  } else if (cols === 1){               /* mixed and short: one sentence */
+    h += "<p>" + gaps[0][0] + ", " + gaps[1][0].charAt(0).toLowerCase() + gaps[1][0].slice(1) + ", and " + gaps[2][0].charAt(0).toLowerCase() + gaps[2][0].slice(1) + ".</p>";
+  } else {                              /* mixed: a bold lead and a sentence per point */
+    h += "<ul>" + gaps.map(function(g){ return "<li><b>" + g[0] + ".</b> " + g[1] + (cols > 2 ? " " + g[2] : "") + "</li>"; }).join("") + "</ul>";
+  }
+  if (st.level === "new") h += '<p class="dim">Market size is the total yearly sales in that market. An alternative is another way to reach the same goal.</p>';
+  if (st.push === "once") h += "<p>My view: wait a week. You decide.</p>";
+  if (st.push === "hard") h += "<p>I would not show this to leadership this week. Fix the first problem, then book the meeting.</p>";
+  if (st.end === "next") h += "<p><b>Next steps</b><br>1. Add the source for the market size.<br>2. Add two alternatives.<br>3. Write the request in one sentence.</p>";
+  if (st.end === "ask") h += "<p><b>One question:</b> what decision do you need from the leadership team, and by when?</p>";
+  return h;
+}
+function fitExample(){   /* two columns only: cap the example's height at the room the window has left */
+  var ai = $("ai"), doc = document.documentElement;
+  ai.style.maxHeight = "";
+  if (state.step !== 4 || window.innerWidth <= 900) return;
+  for (var i=0;i<6;i++){
+    var over = doc.scrollHeight - window.innerHeight;
+    if (over <= 0) break;
+    var h = ai.offsetHeight - over - 1;
+    if (h < 60) break;
+    ai.style.maxHeight = h + "px";
+  }
+}
+function renderPrefs(){
+  $("prefs").innerHTML = PREFS.map(function(q){
+    return '<div class="pq" data-q="'+q.k+'"><div class="pq-h"><b>'+q.l+'</b><span></span></div><div class="seg" data-pref="'+q.k+'">'+
+      q.o.map(function(o){ return '<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("")+'</div></div>';
+  }).join("");
+}
+function renderStyle(animate){
+  /* updates in place: the buttons are never rebuilt, so a tap is never lost */
+  PREFS.forEach(function(q){
+    var row = document.querySelector('#prefs .pq[data-q="'+q.k+'"]'), cur = prefOpt(q), b = row.querySelectorAll("button");
+    row.classList.toggle("set", !!cur[3]); row.querySelector(".pq-h span").textContent = cur[2];
+    for (var i=0;i<b.length;i++) b[i].classList.toggle("on", b[i].getAttribute("data-v") === cur[0]);
+    thumb(row.querySelector(".seg"));
+  });
+  var ai = $("ai");
+  clearTimeout(ai._t);
+  if (animate){
+    ai.style.minHeight = ai.offsetHeight + "px";
+    ai.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    ai._t = setTimeout(function(){ ai.innerHTML = exampleReply(); ai.style.minHeight = ""; ai.classList.remove("swap"); fitExample(); void ai.offsetWidth; ai.classList.add("swap"); }, 300);
+  } else { ai.innerHTML = exampleReply(); fitExample(); }
+  $("puReset").style.display = state.step === 4 && styleCount() ? "" : "none";
+}
+function saveStyle(){ try { localStorage.setItem("ph.style", JSON.stringify(state.style)); } catch(e){} }
+function styleSummary(){   /* what has been changed on More options, in the person's own labels; empty when nothing has */
+  var picks = PREFS.filter(function(q){ return prefOpt(q)[3]; }).map(function(q){ return prefOpt(q)[1]; });
+  if (!fast()) picks.unshift("Up to 10 questions");
+  if (state.style.name.trim() || state.style.role.trim()) picks.push("About you");
+  return picks.join(" \u00b7 ");
+}
+function moreCard(){
+  var sum = styleSummary();
+  return '<div class="panel more'+(sum ? " set" : "")+'">'+ico("tune")+'<div class="more-t"><b>More options</b><span'+(sum ? ' title="'+esc(sum)+'"' : "")+'>'+(sum ? esc(sum) : "Optional. Change how Copilot answers you.")+'</span></div>'+
+    '<button class="btn" type="button" data-go="4" aria-label="'+(sum ? "Change more options" : "Open more options")+'">'+(sum ? "Change" : "Open")+'</button></div>';
+}
+function fillDefaults(j){   /* every choice question always has an answer, however the screen was reached */
+  if (!j) return;
+  j.qs.forEach(function(q){
+    if (q.t !== "pick") return;
+    var ok = q.o.some(function(o){ return o[1] === state.answers[q.k]; });
+    if (!ok) state.answers[q.k] = q.d || q.o[0][1];
+  });
+  if (j.id === "deck") state.answers.aim = aimOf(state.answers.kind);   /* the kind decides: the two always agree */
+}
+function promptText(){ var j = job(); fillDefaults(j); return j ? j.build() : ""; }
+function renderPrompt(){
+  var j = job(); if (!j) return;
+  fillDefaults(j);
+  var txt = promptText();
+  $("pre").innerHTML = esc(txt).replace(/^# (.*)$/m,'<span class="h1">$1</span>').replace(/^## (.*)$/gm,'<span class="h">$1</span>');
+  var tags = [prem() ? "Premium" : basic() ? "Basic" : "Any Copilot"];
+  if (j.template && prem() && state.test) tags.push({chat:"Chat",ppt:"PowerPoint",cowork:"Cowork"}[state.route]);
+  if (j.id === "deck") tags.push(state.answers.kind, state.answers.live === "It is read, not presented" ? "Read only" : state.answers.live);
+  $("tags").innerHTML = tags.map(function(x){ return '<span class="chip">'+esc(x)+'</span>'; }).join("");   /* one line: the question count is in the list below, the options on the Options button */
+  var sum = styleSummary(), nopt = sum ? sum.split(" \u00b7 ").length : 0;
+  $("opts").innerHTML = ico("tune") + "Options" + (nopt ? '<span class="chip">' + nopt + '</span>' : "");
+  $("opts").setAttribute("aria-label", nopt ? "More options. Changed: " + sum : "More options");
+  $("opts").title = nopt ? sum : "";
+  var long = !prem() && txt.length > 7600;
+  $("count").textContent = txt.length.toLocaleString("en-US") + " characters" + (long ? ": may be too long for Copilot Chat" : "");
+  $("count").classList.toggle("warn", long);
+  $("pvb").classList.remove("open"); $("more").textContent = "Show the whole prompt"; $("more").setAttribute("aria-expanded", "false");
+  $("tells").innerHTML = tells().map(function(x){ return "<li>" + ico("check") + "<span>" + x + "</span></li>"; }).join("");
+  var steps = runSteps(), at = {};
+  steps.forEach(function(s, i){ if (s[4]) at[s[4]] = i + 1; });
+  $("where").innerHTML = at.attach ? whereArt(at, j.template ? TEMPLATE_LABEL : "My plan.docx", j.template ? "The template" : "Your plan") : "";
+  $("where").style.display = at.attach ? "" : "none";
+  $("where").setAttribute("aria-label", at.attach ? "Where things go in the Copilot chat: the file at the plus button, the prompt in the message box, then Send." : "");
+  $("run").innerHTML = steps.map(function(s,i){
+    var body = '<div><h4>'+s[0]+'</h4><p>'+s[1]+'</p>'+(s[2]?'<div class="act">'+s[2]+'</div>':'')+'</div>';
+    return '<div class="rs"><span class="n">'+(i+1)+'</span>'+(s[3] ? '<div class="with-sim">'+body+s[3]+'</div>' : body)+'</div>';
+  }).join("");
+  var first = $("run").querySelector("#tpl, #copy"); if (first) first.classList.add("nudge");   /* the ring starts on the first button to press */
+  $("runLede").textContent = j.template ? "The prompt is your instruction for Copilot. Follow the steps." : "The prompt is your instruction for Copilot. Follow the steps.";
+}
+function canNext(){ return state.step === 1 ? !!state.job : state.step !== 3; }
+var lastShow = 0;
+function saveSession(){   /* this tab only: a reload resumes, a new window starts fresh */
+  try { sessionStorage.setItem("ph.session", JSON.stringify({ step:state.step, max:state.max, job:state.job, saved:state.saved, speed:state.speed, route:state.route, from:state.from })); } catch(e){}
+}
+function advance(){
+  if (state.step === 3 || !canNext()) return;
+  show(state.step === 4 ? state.from : state.step + 1);
+}
+function show(n, quiet){
+  if (n > 1 && !job()) n = 1;
+  var back = n < state.step || (state.step === 4 && n <= 3), moved = n !== state.step;
+  if (n === 4 && (state.step === 2 || state.step === 3)) state.from = state.step;
+  lastShow = Date.now();
+  state.step = n; if (n <= 3 && n > state.max) state.max = n;
+  if (moved && !quiet){ try { history.pushState({ n:n }, "", location.href.split("#")[0] + "#" + n); } catch(e){} }
+  for (var i=1;i<=4;i++){ $("s"+i).classList.toggle("on", i === n); $("s"+i).classList.toggle("back", back); }
+  document.querySelector(".top").style.setProperty("--p", (n === 4 ? state.from : n) / 3);
+  if (n === 1) renderJobs();
+  if (n === 2) renderDetails();
+  if (n === 3) renderPrompt();
+  if (n === 4){
+    if (!$("prefs").firstChild) renderPrefs();
+    $("p_name").value = state.style.name; $("p_role").value = state.style.role; renderSegs(); renderStyle(false); markFilled($("s4"));
+  }
+  renderStepper();
+  document.title = (n === 4 ? "More options" : STEPS[n - 1]) + " | Prompt Helper | Doosan Bobcat";
+  $("back").style.visibility = n === 1 ? "hidden" : "visible";
+  var nx = $("next");
+  nx.disabled = n !== 3 && !canNext();
+  nx.innerHTML = n === 3 ? "Start another" : n === 2 ? "Make my prompt"+ico("arrow") : n === 4 ? "Done"+ico("check") : "Continue"+ico("arrow");
+  nx.classList.toggle("pri", n !== 3);
+  $("info").innerHTML = {1:CP+"<span>Made for <b>Microsoft Copilot</b></span>",2:"",3:ico("shield")+"<span><b>Work account only.</b> Never put company files into a personal AI.</span>",4:"Optional. Saved on this PC."}[n];
+  nx.style.display = n === 1 && !state.job ? "none" : "";
+  $("puReset").style.display = n === 4 && styleCount() ? "" : "none";
+  $("key").classList.toggle("off", n === 3 || !canNext());
+  if (n === 2){
+    markFilled($("form"));
+    var first = $("form").querySelector('input[type="text"]');
+    if (first && !first.value) setTimeout(function(){ if (state.step === 2) first.focus({preventScroll:true}); }, 380);
+  }
+  window.scrollTo(0,0);
+  saveSession();
+  if (moved && n !== 2){   /* keyboard and screen-reader users start at the heading of the new screen */
+    var h1 = $("s"+n).querySelector("h1"); h1.setAttribute("tabindex", "-1");
+    setTimeout(function(){ if (state.step === n) h1.focus({preventScroll:true}); }, 60);
+  }
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function flash(btn, label){
+  var sp = btn.querySelector("span"), old = btn.getAttribute("data-old") || sp.textContent, row = btn.closest(".rs");
+  btn.setAttribute("data-old", old); btn.classList.add("ok"); sp.textContent = label; say(label);
+  for (var r = row; r; r = r.previousElementSibling){
+    var nd = r.querySelector("#need");
+    if (r !== row && nd && !nd.classList.contains("got")) continue;   /* the template was not downloaded: its step stays open */
+    if (!r.classList.contains("done")){ r.classList.add("done"); r.querySelector(".n").innerHTML = ico("check"); }
+  }
+  clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.classList.remove("ok"); sp.textContent = old; }, 2200);
+}
+function copyPrompt(btn){
+  var txt = promptText();
+  function ok(){
+    flash(btn, "Copied. Now paste it"); btn.classList.remove("nudge");
+    var tp = $("tpl"), need = $("need");   /* the template was skipped: its button keeps the ring until it is downloaded */
+    if (tp && need && !need.classList.contains("got")){ tp.classList.add("nudge"); tp.classList.add("stay"); }
+  }
+  function byHand(){   /* the browser refused: open the prompt, select it, and say what to press */
+    $("pvb").classList.add("open"); $("more").textContent = "Show less"; $("more").setAttribute("aria-expanded", "true");
+    var r = document.createRange(); r.selectNodeContents($("pre"));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    flash(btn, "Selected. Press Ctrl + C");
+  }
+  function fallback(){
+    var ta = document.createElement("textarea"), done = false; ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { done = document.execCommand("copy"); } catch(e){} ta.remove();
+    if (done) ok(); else byHand();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+}
+function save(blob, name){
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+function templateBytes(key){   /* the .pptx of one variant, as bytes: a zip written from the packed entries */
+  var list = PACK.files[key], parts = [], central = [], offset = 0, pool = {};
+  function raw(i){
+    if (!pool[i]){ var bin = atob(PACK.pool[i]), b = new Uint8Array(bin.length); for (var k=0;k<bin.length;k++) b[k] = bin.charCodeAt(k); pool[i] = b; }
+    return pool[i];
+  }
+  function head(sig, extra, e, data, name){   /* a local or a central header: e = [name, pool index, method, crc, size] */
+    var h = new DataView(new ArrayBuffer((extra ? 46 : 30) + name.length)), o = 4;
+    h.setUint32(0, sig, true);
+    if (extra){ h.setUint16(o, 20, true); o += 2; }
+    h.setUint16(o, 20, true); h.setUint16(o + 2, 0, true); h.setUint16(o + 4, e[2], true);
+    h.setUint16(o + 6, 0, true); h.setUint16(o + 8, ((2026 - 1980) << 9) | (1 << 5) | 1, true);   /* a fixed date, so the same template is the same bytes every time */
+    h.setUint32(o + 10, e[3], true); h.setUint32(o + 14, data.length, true); h.setUint32(o + 18, e[4], true);
+    h.setUint16(o + 22, name.length, true); h.setUint16(o + 24, 0, true);
+    if (extra) h.setUint32(42, extra.offset, true);
+    for (var k=0;k<name.length;k++) h.setUint8((extra ? 46 : 30) + k, name.charCodeAt(k));
+    return new Uint8Array(h.buffer);
+  }
+  list.forEach(function(e){
+    var data = raw(e[1]), local = head(0x04034b50, null, e, data, e[0]);
+    central.push(head(0x02014b50, { offset:offset }, e, data, e[0]));
+    parts.push(local, data); offset += local.length + data.length;
+  });
+  var size = central.reduce(function(n, c){ return n + c.length; }, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, list.length, true); end.setUint16(10, list.length, true);
+  end.setUint32(12, size, true); end.setUint32(16, offset, true);
+  var all = parts.concat(central, [new Uint8Array(end.buffer)]), out = new Uint8Array(offset + size + 22), at = 0;
+  all.forEach(function(b){ out.set(b, at); at += b.length; });
+  return out;
+}
+function downloadTemplate(){
+  var buf = templateBytes(templateKey());
+  save(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.presentationml.presentation"}), templateName());
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("button") : null; if (!t) return;
+  if (t.hasAttribute("data-go")){
+    show(parseInt(t.getAttribute("data-go"),10)); return;
+  }
+  if (t.hasAttribute("data-job")){
+    var id = t.getAttribute("data-job");
+    if (state.job !== id){ state.job = id; state.max = 1; }
+    state.answers = state.saved[id] || (state.saved[id] = {});   /* each job keeps its own answers */
+    show(2); return;
+  }
+  if (t.id === "puReset"){
+    for (var rk in STYLE_DEF) state.style[rk] = STYLE_DEF[rk];
+    state.speed = "fast"; renderSegs(); saveSession();
+    $("p_name").value = ""; $("p_role").value = ""; saveStyle(); renderStyle(true); return;
+  }
+  if (t.parentNode && t.parentNode.hasAttribute("data-pref")){
+    var pq = t.parentNode.getAttribute("data-pref");
+    state.style[pq] = t.getAttribute("data-v"); saveStyle(); renderStyle(true);
+    PREFS.forEach(function(q){ if (q.k === pq) say(prefOpt(q)[2]); });
+    return;
+  }
+  if (t.parentNode && t.parentNode.hasAttribute("data-ans")){
+    var sg = t.parentNode, bs = sg.querySelectorAll("button");
+    var ak = sg.getAttribute("data-ans"), aq = job().qs.filter(function(x){ return x.k === ak; })[0];
+    state.answers[ak] = t.getAttribute("data-v");
+    if (ak === "aim"){   /* the other purpose: show its kinds, with the first one chosen */
+      var kq = job().qs.filter(function(x){ return x.k === "kind"; })[0], ks = document.querySelector('.seg[data-ans="kind"]');
+      if (aimOf(state.answers.kind) !== state.answers.aim) state.answers.kind = kq.groups[state.answers.aim][0];
+      ks.innerHTML = segButtons(kq, state.answers.kind); thumb(ks); $("h_kind").textContent = kq.h[state.answers.kind]; say($("h_kind").textContent);
+      if ($("have")) $("have").innerHTML = haveList(job());
+    }
+    if (aq && aq.h && $("h_"+ak)){ $("h_"+ak).textContent = aq.h[state.answers[ak]] || ""; say($("h_"+ak).textContent); }
+    for (var bi=0;bi<bs.length;bi++) bs[bi].classList.toggle("on", bs[bi] === t);
+    if (ak === "kind" && $("have")) $("have").innerHTML = haveList(job());   /* a business review lists the numbers to hand over */
+    thumb(sg); saveSession(); return;
+  }
+  if (t.parentNode && t.parentNode.classList.contains("seg")){
+    var sk2 = t.parentNode.getAttribute("data-seg");
+    state[sk2] = t.getAttribute("data-v"); saveSession();
+    if (sk2 === "tier"){ try { localStorage.setItem("ph.tier", state.tier); } catch(err){} renderDetails(); markFilled($("form")); say(TIER_HINT[state.tier]); t = document.querySelector('.seg[data-seg="tier"] button.on'); if (t) t.focus({preventScroll:true}); return; }
+    renderSegs();
+    if (sk2 === "speed"){ $("puReset").style.display = styleCount() ? "" : "none"; say(SPEED_HINT[state.speed]); }
+    if (sk2 === "route") say(ROUTE_HINT[state.route]);
+    return;
+  }
+  if (t.id === "copy"){ copyPrompt(t); return; }
+  if (t.id === "tpl"){
+    downloadTemplate(); flash(t, "Downloaded"); t.classList.remove("nudge"); t.classList.remove("stay");
+    t.title = "Saved in your Downloads folder as: " + templateName(); say("Downloaded. The file is named " + templateName());
+    var nd = $("need"), cp = $("copy"), was = nd && nd.classList.contains("got");
+    if (nd){ nd.textContent = "Done."; nd.className = "need got"; }
+    if (cp && !was && !cp.closest(".rs").classList.contains("done")) cp.classList.add("nudge");   /* the prompt is next */
+    return;
+  }
+  if (t.id === "txt"){ save(new Blob([promptText()], {type:"text/plain"}), "Prompt - " + job().title + ".txt"); return; }
+  if (t.id === "more"){ var o = $("pvb").classList.toggle("open"); t.textContent = o ? "Show less" : "Show the whole prompt"; t.setAttribute("aria-expanded", o ? "true" : "false"); return; }
+  if ((t.id === "back" || t.id === "next") && Date.now() - lastShow < 450) return;   /* a double-click must not act on the next screen */
+  if (t.id === "back" && state.step > 1){ show(state.step === 4 ? state.from : state.step - 1); return; }
+  if (t.id === "next"){
+    if (state.step === 3){ state.job = null; state.answers = {}; state.max = 1; show(1); }   /* answers stay in state.saved */
+    else advance();
+    return;
+  }
+});
+function markFilled(root){
+  var f = root.querySelectorAll(".f input");
+  for (var i=0;i<f.length;i++) f[i].parentNode.classList.toggle("filled", !!f[i].value.trim());
+}
+function onField(e){
+  if (e.target.tagName === "INPUT" && e.target.parentNode.classList.contains("f")) e.target.parentNode.classList.toggle("filled", !!e.target.value.trim());
+  var k = e.target.getAttribute && e.target.getAttribute("data-k"); if (k){ state.answers[k] = e.target.value; saveSession(); }
+  var pk = e.target.getAttribute && e.target.getAttribute("data-p");
+  if (pk){ state.style[pk] = e.target.value; saveStyle(); renderStyle(false); }
+}
+document.addEventListener("input", onField);
+document.addEventListener("change", onField);
+document.addEventListener("keydown", function(e){
+  var t = e.target, tag = t.tagName;
+  if (e.key === "Escape" && state.step === 4){ show(state.from); return; }
+  if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && tag === "BUTTON" && t.parentNode.classList.contains("seg")){   /* arrows move within a row of choices */
+    var sib = e.key === "ArrowRight" ? t.nextElementSibling : t.previousElementSibling;
+    if (sib){ e.preventDefault(); sib.focus(); sib.click(); }
+    return;
+  }
+  if (e.key !== "Enter" || tag === "SELECT" || state.step === 3 || !canNext()) return;
+  if (tag === "BUTTON") return;   /* buttons keep their own Enter */
+  e.preventDefault();
+  if (Date.now() - lastShow >= 450) advance();
+});
+window.addEventListener("resize", fitExample);
+document.addEventListener("mousemove", function(e){
+  var c = e.target.closest ? e.target.closest(".job") : null; if (!c) return;
+  var r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+/* test mode: click the version number three times, or open the file with ?test at the end of the address */
+var verClicks = 0, verTimer;
+function showTest(){ $("ver").textContent = $("ver").title + (state.test ? " \u00b7 test" : ""); $("ver").classList.toggle("on", state.test); }
+$("ver").addEventListener("click", function(){
+  clearTimeout(verTimer); verTimer = setTimeout(function(){ verClicks = 0; }, 700);
+  if (++verClicks < 3) return;
+  verClicks = 0; state.test = !state.test;
+  try { localStorage.setItem("ph.test", state.test ? "1" : "0"); } catch(e){}
+  showTest(); show(state.step);
+});
+showTest();
+window.addEventListener("popstate", function(e){   /* the browser's Back and Forward buttons move between screens */
+  var n = e.state && e.state.n;
+  if (n >= 1 && (n <= state.max || (n === 4 && state.job)) && n !== state.step) show(n, true);
+});
+var cps = document.querySelectorAll("img[data-cp]"); for (var ci=0;ci<cps.length;ci++) cps[ci].src = COPILOT;
+window.__ph = { state:state, show:show, promptText:promptText, JOBS:JOBS, PREFS:PREFS, VARIANTS:VARIANTS,
+  template:function(){ var b = templateBytes(templateKey()), t = ""; for (var i=0;i<b.length;i++) t += String.fromCharCode(b[i]); return { key:templateKey(), name:templateName(), b64:btoa(t) }; } };
+(function resume(){
+  var start = 1;
+  try {
+    var ses = JSON.parse(sessionStorage.getItem("ph.session") || "null");
+    if (ses){
+      if (ses.saved && typeof ses.saved === "object") state.saved = ses.saved;
+      if (ses.speed === "fast" || ses.speed === "full") state.speed = ses.speed;
+      if (ses.route === "chat" || ses.route === "ppt" || ses.route === "cowork") state.route = ses.route;
+      if (ses.from === 3) state.from = 3;
+      state.job = null;
+      for (var ji=0;ji<JOBS.length;ji++) if (JOBS[ji].id === ses.job) state.job = ses.job;
+      if (state.job) state.answers = state.saved[state.job] || (state.saved[state.job] = {});
+      start = Math.min(4, Math.max(1, parseInt(ses.step, 10) || 1));
+      if (!state.job) start = 1;
+      state.max = state.job ? Math.max(Math.min(start, 3), Math.min(3, parseInt(ses.max, 10) || 1)) : 1;
+    }
+  } catch(e){}
+  state.step = 0; show(start, true);
+  try { history.replaceState({ n:start }, "", location.href.split("#")[0] + "#" + start); } catch(e){}
+})();
+})();
+</script>
+</body>
+</html>

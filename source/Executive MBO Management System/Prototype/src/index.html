@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Chrome offers to translate a page for a reader with another language. A translation would rewrite names, MBO codes and numbers, and
+     the page draws itself again after every change, so the translation would come and go. The page therefore asks not to be translated. -->
+<meta name="google" content="notranslate">
+<title>Executive MBO Management System - Doosan Bobcat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308213F'/%3E%3Cpath d='M8 22V10h5l3 6 3-6h5v12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='8' y='24.5' width='16' height='2.2' rx='1.1' fill='%230E72D6'/%3E%3C/svg%3E">
+<!-- Executive MBO Management System, prototype "{{VERSION}}". One self-contained file: works offline, sends nothing anywhere.
+     All names, goals and numbers are placeholder sample data. Built {{BUILT}} from Prototype/src by build.js. -->
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<noscript>This page needs JavaScript. Open it in Google Chrome or Microsoft Edge.</noscript>
+<script>
+window.MBO_BUILD = "{{BUILT}}";
+window.MBO_LOGOS = { doosan: "{{LOGO_DOOSAN}}", bobcat: "{{LOGO_BOBCAT}}" };
+</script>
+<script>
+{{CORE}}
+</script>
+<script>
+{{XLSX}}
+</script>
+<script>
+{{FAILSAFE}}
+</script>
+<script>
+{{FORMS}}
+</script>
+<script>
+{{APP}}
+</script>
+</body>
+</html>
